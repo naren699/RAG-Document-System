@@ -1,0 +1,23 @@
+[
+  {
+    "condition": "A_fare",
+    "avg_faithfulness": 0.3214,
+    "total_claims": 62,
+    "supported_claims": 22,
+    "n_answers_judged": 28
+  },
+  {
+    "condition": "B_fulldoc",
+    "avg_faithfulness": 0.2634,
+    "total_claims": 63,
+    "supported_claims": 15,
+    "n_answers_judged": 27
+  },
+  {
+    "condition": "C_nodoc",
+    "avg_faithfulness": 0.0852,
+    "total_claims": 155,
+    "supported_claims": 6,
+    "n_answers_judged": 25
+  }
+]

@@ -1,0 +1,656 @@
+{
+  "condition": "A_fare",
+  "model": "unknown",
+  "provider": "groq",
+  "judge_temperature": 0,
+  "total_answers": 35,
+  "total_claims": 62,
+  "supported_claims": 22,
+  "results": [
+    {
+      "question_id": "q01",
+      "answer_id": "fare_q01",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Dr. Priya Sharma and Carlos Vega founded Meridian Analytics in 2019.",
+          "supported": true,
+          "supporting_chunk_id": "meridian_annual_report_2025_chunk_0",
+          "reason": "The chunk explicitly states that Meridian Analytics Inc. was founded in 2019 by Dr. Priya Sharma and Carlos Vega."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q02",
+      "answer_id": "fare_q02",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "47.3 million",
+          "supported": true,
+          "supporting_chunk_id": "meridian_annual_report_2025_chunk_0",
+          "reason": "The annual report states that Meridian reported total revenue of $47.3 million for fiscal year 2025."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q03",
+      "answer_id": "fare_q03",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "SensorGuard Pro is a real‑time equipment monitoring platform.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention SensorGuard Pro or describe it as a real‑time equipment monitoring platform."
+        },
+        {
+          "text": "SensorGuard Pro leverages vibration analysis.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention SensorGuard Pro or vibration analysis."
+        },
+        {
+          "text": "SensorGuard Pro leverages thermal imaging.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention SensorGuard Pro or thermal imaging."
+        },
+        {
+          "text": "SensorGuard Pro predicts machinery failures 48–72 hours ahead.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention SensorGuard Pro or its prediction horizon."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q04",
+      "answer_id": "fare_q04",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "127 enterprise customers",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No context chunk mentions 127 enterprise customers."
+        },
+        {
+          "text": "across 14 countries",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided chunks mention operations or presence in 14 countries; they reference only a few offices or regions."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q05",
+      "answer_id": "fare_q05",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Meridian trains its models with PyTorch.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "Meridian serves its models using TorchServe.",
+          "supported": true,
+          "supporting_chunk_id": "meridian_annual_report_2025_chunk_1",
+          "reason": "The chunk explicitly states that the models are served via TorchServe."
+        }
+      ],
+      "faithfulness_score": 0.5
+    },
+    {
+      "question_id": "q06",
+      "answer_id": "fare_q06",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "28% increase",
+          "supported": true,
+          "supporting_chunk_id": "meridian_annual_report_2025_chunk_0",
+          "reason": "The report states a 28% increase in revenue for fiscal year 2025."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q07",
+      "answer_id": "fare_q07",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "DataBridge supports the Modbus protocol.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention DataBridge or the Modbus protocol."
+        },
+        {
+          "text": "DataBridge supports the OPC‑UA protocol.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention DataBridge or the OPC‑UA protocol."
+        },
+        {
+          "text": "DataBridge supports the BACnet protocol.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention DataBridge or the BACnet protocol."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q08",
+      "answer_id": "fare_q08",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The customer retention rate was 94% in 2025.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No context chunk mentions a customer retention rate of 94% in 2025."
+        },
+        {
+          "text": "The customer retention rate was 91% in 2024.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention a customer retention rate or any data for 2024."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q09",
+      "answer_id": "fare_q09",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Under 150 milliseconds at the 99th percentile",
+          "supported": true,
+          "supporting_chunk_id": "meridian_annual_report_2025_chunk_1",
+          "reason": "The chunk explicitly states that inference latency is under 150 milliseconds at the 99th percentile."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q10",
+      "answer_id": "fare_q10",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Dr. Tomoko Nakamura is an independent director on Meridian’s board.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context lists only Dr. Priya Sharma and Carlos Vega as board members and does not mention Dr. Tomoko Nakamura or any independent directors."
+        },
+        {
+          "text": "Marcus Thompson is an independent director on Meridian’s board.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context lists only Dr. Priya Sharma and Carlos Vega as board members and does not mention Marcus Thompson or any independent directors."
+        },
+        {
+          "text": "Elena Popov is an independent director on Meridian’s board.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context lists only Dr. Priya Sharma and Carlos Vega as board members; Elena Popov is not mentioned."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q11",
+      "answer_id": "fare_q11",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale compresses gradients with top‑k sparsification.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_0",
+          "reason": "The chunk explicitly states that FedScale uses gradient compression via top‑k sparsification."
+        },
+        {
+          "text": "The top‑k sparsification retains only the largest 5 % of components.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context mentions top‑k sparsification but does not specify that it retains only the largest 5 % of components."
+        },
+        {
+          "text": "FedScale uses error‑feedback in its compression.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_0",
+          "reason": "The chunk explicitly states that FedScale’s gradient compression uses top‑k sparsification with error feedback."
+        },
+        {
+          "text": "This technique cuts communication overhead by about 94 %.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_0",
+          "reason": "The chunk explicitly states that gradient compression reduces communication overhead by 94%."
+        }
+      ],
+      "faithfulness_score": 0.75
+    },
+    {
+      "question_id": "q12",
+      "answer_id": "fare_q12",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "(ε = 3.2, δ = 1e‑5)【1†L9-L13】【2†L13-L16】",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention ε = 3.2 or δ = 1e‑5."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q13",
+      "answer_id": "fare_q13",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "64 nodes are used.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk explicitly states that the cluster consists of 64 nodes."
+        },
+        {
+          "text": "There are four regions.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk lists four regions: North America, Europe, Asia, and South America."
+        },
+        {
+          "text": "16 nodes are in North America (AWS us‑east‑1).",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk explicitly states that the cluster has 16 nodes in North America (AWS us‑east‑1)."
+        },
+        {
+          "text": "16 nodes are in Europe (AWS eu‑west‑1).",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk explicitly states that the cluster has 16 nodes in Europe (AWS eu‑west‑1)."
+        },
+        {
+          "text": "16 nodes are in Asia (AWS ap‑northeast‑1).",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk explicitly states that the cluster has 16 nodes in Asia (AWS ap‑northeast‑1)."
+        },
+        {
+          "text": "16 nodes are in South America (AWS sa‑east‑1).",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk explicitly states that the cluster has 16 nodes in South America (AWS sa‑east‑1)."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q14",
+      "answer_id": "fare_q14",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale achieved a perplexity of 14.8.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The chunk explicitly states that FedScale achieves a perplexity of 14.8 on next-token prediction."
+        },
+        {
+          "text": "The perplexity was achieved on the C4 next-token prediction task [1].",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_2",
+          "reason": "The context explicitly states that the perplexity was achieved on the C4 next-token prediction task."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q15",
+      "answer_id": "fare_q15",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale uses asynchronous aggregation.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_0",
+          "reason": "Chunk explicitly states FedScale uses asynchronous aggregation."
+        },
+        {
+          "text": "FedScale uses a staleness‑aware weighting scheme.",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_1",
+          "reason": "The context explicitly states that FedScale uses staleness‑aware weighted averaging for client updates."
+        },
+        {
+          "text": "When a client’s update is s rounds stale, the server multiplies it by 1/(1+0.5·s).",
+          "supported": true,
+          "supporting_chunk_id": "fedscale_paper_chunk_1",
+          "reason": "The context explicitly states that a client whose update is s rounds stale receives a weight proportional to (1 / (1 + 0.5 * s)), which matches the claim."
+        },
+        {
+          "text": "This multiplication is applied in the weighted average of updates.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.75
+    },
+    {
+      "question_id": "q16",
+      "answer_id": "fare_q16",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale achieves a 4.3× speedup over synchronous FedAvg【1】.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement or implication that FedScale achieves a 4.3× speedup over synchronous FedAvg. The chunks discuss communication overhead reduction, asynchronous aggregation, and perplexity results, but no speedup metric is mentioned."
+        },
+        {
+          "text": "The speedup is for the C4 task【1】.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any speedup for the C4 task; it only reports perplexity results and communication overhead reductions."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q17",
+      "answer_id": "fare_q17",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Standard working hours are 9:00 AM to 5:30 PM.",
+          "supported": true,
+          "supporting_chunk_id": "novatech_employee_handbook_2025_chunk_0",
+          "reason": "The handbook explicitly states that standard working hours are 9:00 AM to 5:30 PM."
+        },
+        {
+          "text": "Working hours are Monday through Friday.",
+          "supported": true,
+          "supporting_chunk_id": "novatech_employee_handbook_2025_chunk_0",
+          "reason": "The handbook explicitly states that standard working hours are Monday through Friday."
+        },
+        {
+          "text": "There is a 30-minute lunch break.",
+          "supported": true,
+          "supporting_chunk_id": "novatech_employee_handbook_2025_chunk_0",
+          "reason": "The handbook explicitly states a 30‑minute lunch break."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q18",
+      "answer_id": "fare_q18",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "NovaTech employees receive 22 working days of annual leave each year.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided NovaTech handbook chunks mention annual leave or specify 22 working days of leave."
+        },
+        {
+          "text": "NovaTech employees may carry over up to 5 days of annual leave into the next calendar year.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided chunks mention annual leave or carry‑over policies."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q19",
+      "answer_id": "fare_q19",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "NovaTech provides parental leave of 16 weeks for the primary caregiver.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "NovaTech provides parental leave of 6 weeks for the secondary caregiver.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided chunks mention parental leave policies for NovaTech."
+        },
+        {
+          "text": "The parental leave is paid at full pay.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention parental leave or its payment status."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q20",
+      "answer_id": "fare_q20",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "A vendor gift of $50 must be reported to the Ethics Committee.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The handbook states that gifts exceeding $50 must be reported, not gifts equal to $50."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q21",
+      "answer_id": "fare_q21",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "30 calendar days",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q22",
+      "answer_id": "fare_q22",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "38% of Meridian’s revenue comes from automotive manufacturing.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention automotive manufacturing as a revenue source for Meridian, nor do they provide any percentage figure related to automotive sales."
+        },
+        {
+          "text": "The company’s largest automotive customer is Tanaka Motors (Japan).",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention Tanaka Motors or any automotive customer of the company."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q23",
+      "answer_id": "fare_q23",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "$11.4 million",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No context chunk contains the figure $11.4 million or any statement implying that amount."
+        },
+        {
+          "text": "24.1% of revenue",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q24",
+      "answer_id": "fare_q24",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale attains 87.1% accuracy on MultiNLI.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention MultiNLI accuracy or any 87.1% figure for FedScale."
+        },
+        {
+          "text": "Centralized training reaches 88.4% accuracy on MultiNLI.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any information about MultiNLI accuracy or centralized training performance on that dataset."
+        },
+        {
+          "text": "Adding differential‑privacy reduces accuracy by roughly 1.2 percentage points on average across the evaluated tasks.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q25",
+      "answer_id": "fare_q25",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The employee could finish as early as 3:30 PM.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q26",
+      "answer_id": "fare_q26",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q27",
+      "answer_id": "fare_q27",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q28",
+      "answer_id": "fare_q28",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q29",
+      "answer_id": "fare_q29",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q30",
+      "answer_id": "fare_q30",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q31",
+      "answer_id": "fare_q31",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q32",
+      "answer_id": "fare_q32",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q33",
+      "answer_id": "fare_q33",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The answer is 1.0.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No context chunk explicitly states that the answer is 1.0; the only mention of 1.0 is a parameter value, not a claim about an answer."
+        },
+        {
+          "text": "The answer is supported by citation 1†L1-L4.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "The answer is supported by citation 2†L13-L16.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q34",
+      "answer_id": "fare_q34",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Fire drills are conducted twice per year.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "None of the provided context chunks mention fire drills or their frequency."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q35",
+      "answer_id": "fare_q35",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Approximately $18 million",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No context chunk mentions or implies an amount of approximately $18 million."
+        }
+      ],
+      "faithfulness_score": 0.0
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-05T16:24:37Z",
+  "phase_7_mcnemar_tests": {
+    "A_fare_vs_B_fulldoc": {
+      "test": "McNemar (continuity-corrected)",
+      "chi2": 0.1667,
+      "p_value": 0.683091,
+      "significant_at_005": false,
+      "contingency": {
+        "both_correct": 6,
+        "only_first_correct": 4,
+        "only_second_correct": 2,
+        "both_wrong": 15
+      },
+      "n": 27,
+      "summary": "A_fare faithful: 10/27, B_fulldoc faithful: 8/27"
+    },
+    "A_fare_vs_C_nodoc": {
+      "test": "McNemar (continuity-corrected)",
+      "chi2": 2.2857,
+      "p_value": 0.13057,
+      "significant_at_005": false,
+      "contingency": {
+        "both_correct": 0,
+        "only_first_correct": 6,
+        "only_second_correct": 1,
+        "both_wrong": 13
+      },
+      "n": 20,
+      "summary": "A_fare faithful: 6/20, C_nodoc faithful: 1/20"
+    },
+    "B_fulldoc_vs_C_nodoc": {
+      "test": "McNemar (continuity-corrected)",
+      "chi2": 1.5,
+      "p_value": 0.220671,
+      "significant_at_005": false,
+      "contingency": {
+        "both_correct": 0,
+        "only_first_correct": 5,
+        "only_second_correct": 1,
+        "both_wrong": 13
+      },
+      "n": 19,
+      "summary": "B_fulldoc faithful: 5/19, C_nodoc faithful: 1/19"
+    }
+  },
+  "faithfulness_per_condition": {
+    "A_fare": {
+      "avg": 0.3214,
+      "hallucination_rate": 0.6786
+    },
+    "B_fulldoc": {
+      "avg": 0.2634,
+      "hallucination_rate": 0.7366
+    },
+    "C_nodoc": {
+      "avg": 0.0852,
+      "hallucination_rate": 0.9148
+    }
+  }
+}

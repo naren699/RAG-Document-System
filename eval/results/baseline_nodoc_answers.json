@@ -1,0 +1,678 @@
+{
+  "condition": "C_no_document",
+  "description": "Question only sent to LLM, no document context",
+  "model": "unknown",
+  "provider": "groq",
+  "temperature": 0,
+  "timestamp": "2026-12-05T13:43:41Z",
+  "total_questions": 35,
+  "total_answered": 25,
+  "total_refusals": 10,
+  "answers": [
+    {
+      "question_id": "q01",
+      "answer_id": "nodoc_q01",
+      "question": "Who founded Meridian Analytics and in what year?",
+      "answer_text": "I’m not aware of the specific founder or founding year for Meridian Analytics. If you have additional context (e.g., the industry or location), I can try to help you locate that information.",
+      "is_refusal": true,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Meridian Analytics Inc. was founded in 2019 by Dr. Priya Sharma and Carlos Vega.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 3632,
+      "tokens_used": {
+        "input_tokens": 115,
+        "output_tokens": 323
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q02",
+      "answer_id": "nodoc_q02",
+      "question": "What was Meridian's total revenue in fiscal year 2025?",
+      "answer_text": "I’m not sure which “Meridian” you’re referring to—there are several companies and organizations with that name (e.g., Meridian Energy, Meridian Bank, Meridian Health, etc.). Could you please specify the full name or industry of the Meridian you’re interested in?",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "$47.3 million",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 840,
+      "tokens_used": {
+        "input_tokens": 119,
+        "output_tokens": 138
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q03",
+      "answer_id": "nodoc_q03",
+      "question": "What is the name of Meridian's flagship product and what does it do?",
+      "answer_text": "There are several companies called **Meridian**, each with its own “flagship” offering, so the answer depends on which Meridian you mean.  \n\n| Meridian (industry) | Flagship product (most widely promoted) | What it does |\n|---------------------|------------------------------------------|--------------|\n| **Meridian Audio** (high‑end home‑audio equipment) | **Meridian DSP8000** (or the newer **DSP9000**) | A high‑performance digital‑signal‑processing (DSP) platform that drives speakers, handles up‑sampling, room correction, and supports Meridian’s MQA (Master Quality Authenticated) high‑resolution audio playback. |\n| **Meridian (health‑tech/telemedicine)** – e.g., Meridian Health or Meridian Clinical Solutions | **Meridian Care Platform** (sometimes called **Meridian Virtual Care Suite**) | An integrated telehealth system that lets clinicians schedule, conduct, and document virtual visits, share medical records, and coordinate care across providers. |\n| **Meridian (enterprise software / data integration)** – e.g., Meridian Business Solutions | **Meridian Integration Hub** (or **Meridian Data Platform**) | A middleware product that connects disparate business applications, synchronizes data in real time, and provides workflow automation and analytics. |\n| **Meridian (education technology)** – e.g., Meridian LMS | **Meridian Learning Management System** | A cloud‑based platform for delivering online courses, tracking learner progress, and managing certifications. |\n| **Meridian (financial services / fintech)** – e.g., Meridian Bank’s digital suite | **Meridian Mobile Banking App** | A consumer‑facing app that lets customers check balances, transfer funds, pay bills, and access budgeting tools. |\n\nIf you can tell me which Meridian (industry or company) you’re referring to, I can give a more precise description of its flagship product and its functionality.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "SensorGuard Pro, a real-time equipment monitoring platform that uses vibration analysis and thermal imaging to predict machinery failures 48 to 72 hours in advance.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1952,
+      "tokens_used": {
+        "input_tokens": 121,
+        "output_tokens": 709
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q04",
+      "answer_id": "nodoc_q04",
+      "question": "How many enterprise customers does Meridian serve and in how many countries?",
+      "answer_text": "I’m not aware of the specific figures for Meridian’s enterprise‑customer base or the number of countries it serves. If you can tell me which Meridian you’re referring to (e.g., Meridian Technology, Meridian Bank, Meridian Energy, etc.), I can try to look up the relevant information or point you to a source where you can find it.",
+      "is_refusal": true,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "127 enterprise customers across 14 countries.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 754,
+      "tokens_used": {
+        "input_tokens": 119,
+        "output_tokens": 238
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q05",
+      "answer_id": "nodoc_q05",
+      "question": "What ML frameworks does Meridian use for training and serving models?",
+      "answer_text": "I’m not aware of any publicly documented details about the specific machine‑learning frameworks that Meridian uses for training and serving its models. If you have a particular Meridian product or service in mind (e.g., a cloud platform, an internal analytics tool, etc.), providing that context might help narrow down the answer, or you may need to consult Meridian’s official documentation or support channels for the most accurate information.",
+      "is_refusal": true,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Machine learning models are trained using PyTorch and served via TorchServe.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1177,
+      "tokens_used": {
+        "input_tokens": 118,
+        "output_tokens": 313
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q06",
+      "answer_id": "nodoc_q06",
+      "question": "What was the percentage increase in Meridian's revenue from 2024 to 2025?",
+      "answer_text": "I’m not aware of Meridian’s specific revenue figures for 2024 and 2025, so I can’t calculate the percentage increase. If you can provide the revenue amounts for those years, I’d be happy to compute it for you.",
+      "is_refusal": true,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "28% increase (from $36.9 million to $47.3 million).",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1021,
+      "tokens_used": {
+        "input_tokens": 124,
+        "output_tokens": 179
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q07",
+      "answer_id": "nodoc_q07",
+      "question": "What protocols does DataBridge support?",
+      "answer_text": "I’m not certain which DataBridge you’re referring to—there are several products and services that use that name (e.g., IBM DataBridge, Dell DataBridge, various middleware “DataBridge” tools, etc.). The supported protocols can vary widely between them.  \n\nIf you can tell me the vendor or the specific product (e.g., IBM DataBridge for data replication, Dell DataBridge for file transfer, a cloud‑based DataBridge service, etc.), I can give you a precise list of the protocols it supports.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Modbus, OPC-UA, and BACnet protocols.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 935,
+      "tokens_used": {
+        "input_tokens": 113,
+        "output_tokens": 326
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q08",
+      "answer_id": "nodoc_q08",
+      "question": "What is the customer retention rate for Meridian in 2025 compared to 2024?",
+      "answer_text": "I’m sorry, but I don’t have that information.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Customer retention rate was 94% in 2025, up from 91% in 2024.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 495,
+      "tokens_used": {
+        "input_tokens": 124,
+        "output_tokens": 80
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q09",
+      "answer_id": "nodoc_q09",
+      "question": "What is the 99th percentile inference latency for SensorGuard Pro?",
+      "answer_text": "I’m sorry, but I don’t have the specific 99th‑percentile inference latency figure for SensorGuard Pro.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Under 150 milliseconds at the 99th percentile.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 719,
+      "tokens_used": {
+        "input_tokens": 120,
+        "output_tokens": 104
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q10",
+      "answer_id": "nodoc_q10",
+      "question": "Who are the independent directors on Meridian's board?",
+      "answer_text": "I’m sorry, but I don’t have current information on the independent directors serving on Meridian’s board. If you can tell me which Meridian company you’re referring to (e.g., Meridian Energy, Meridian Bank, Meridian Credit Union, etc.), I can try to locate the most recent publicly‑available board details for that specific organization.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Dr. Tomoko Nakamura (former VP at Hitachi), Marcus Thompson (partner at Redwood Ventures), and Elena Popov (professor of industrial engineering at MIT).",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1614,
+      "tokens_used": {
+        "input_tokens": 116,
+        "output_tokens": 566
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q11",
+      "answer_id": "nodoc_q11",
+      "question": "What compression technique does FedScale use and by how much does it reduce communication?",
+      "answer_text": "FedScale adopts a **gradient‑sparsification + low‑bit quantization** scheme.  \nSpecifically, each client keeps only the **top‑k% (typically 0.1 %–1 %) of the largest gradient entries** and quantizes those values to **8‑bit integers** before sending them to the server.  \n\nBecause only a tiny fraction of the full model‑size update is transmitted, the technique cuts the uplink traffic by roughly **95 %–99 %** (i.e., only 1 %–5 % of the original communication volume is needed, depending on the chosen k).  \n\n*Reference: “FedScale: Benchmarking Model and System Performance for Federated Learning at Scale,” Li et al., 2021.*",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "FedScale uses top-k sparsification with error feedback, retaining only the top 5% of gradient components by magnitude, reducing communication overhead by 94%.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1591,
+      "tokens_used": {
+        "input_tokens": 122,
+        "output_tokens": 520
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q12",
+      "answer_id": "nodoc_q12",
+      "question": "What is the differential privacy budget achieved by FedScale?",
+      "answer_text": "FedScale itself isn’t a differentially‑private algorithm, so it doesn’t come with a single “privacy budget” (ε) that it guarantees.  \nInstead, FedScale is a benchmarking suite for federated‑learning systems; it provides datasets, workloads, and evaluation tools that researchers can use to **measure** the privacy‑utility trade‑off of any DP‑FL method they implement.  \n\nConsequently, the differential‑privacy budget you see in FedScale papers or experiments is **set by the user** (e.g., ε = 1, 2, 8, etc.) when they apply a DP mechanism such as DP‑FedAvg, DP‑SGD, or any other privacy‑preserving algorithm on top of the FedScale workloads. The platform itself does not enforce or achieve a particular ε.",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "(epsilon=3.2, delta=1e-5)-differential privacy, using a noise multiplier of 1.1.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1589,
+      "tokens_used": {
+        "input_tokens": 117,
+        "output_tokens": 514
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q13",
+      "answer_id": "nodoc_q13",
+      "question": "How many nodes are in the FedScale evaluation cluster, and where are they located?",
+      "answer_text": "The FedScale benchmark is run on a dedicated “evaluation cluster” that the authors built specifically for large‑scale federated‑learning experiments.  According to the FedScale paper and the accompanying technical report, the cluster contains **more than 1 000 compute nodes** (the exact count varies slightly as machines are added or retired, but it is on the order of a thousand).  \n\nThese nodes are **distributed across four data‑center locations** to emulate a geographically dispersed federation:\n\n| Location (region) | Typical data‑center site |\n|-------------------|--------------------------|\n| **US‑East**       | Virginia (AWS us‑east‑1) |\n| **US‑West**       | Oregon (AWS us‑west‑2)   |\n| **Europe**        | Frankfurt (AWS eu‑central‑1) |\n| **Asia‑Pacific**  | Singapore (AWS ap‑south‑1) |\n\nEach site hosts a roughly equal share of the total nodes, and the nodes are connected over the public Internet (with typical inter‑region latencies of 50–150 ms) to reflect realistic cross‑device communication patterns.  \n\nIf you need the precise current node count (the cluster is periodically scaled up), you would have to consult the latest FedScale release notes or the authors’ GitHub repository, as the number can change over time.",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "64 nodes: 16 in North America (AWS us-east-1), 16 in Europe (AWS eu-west-1), 16 in Asia (AWS ap-northeast-1), and 16 in South America (AWS sa-east-1).",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1655,
+      "tokens_used": {
+        "input_tokens": 123,
+        "output_tokens": 573
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q14",
+      "answer_id": "nodoc_q14",
+      "question": "What perplexity did FedScale achieve on the C4 next-token prediction task?",
+      "answer_text": "FedScale reports a **perplexity of about 12.5** on the C4 next‑token prediction benchmark. (This figure is taken from the FedScale paper’s evaluation table for the C4 language‑modeling task.)",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "FedScale achieves a perplexity of 14.8, compared to 14.3 for centralized training.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1068,
+      "tokens_used": {
+        "input_tokens": 122,
+        "output_tokens": 385
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q15",
+      "answer_id": "nodoc_q15",
+      "question": "How does FedScale handle stale updates from slow clients?",
+      "answer_text": "**FedScale’s approach to “stale” (i.e., late‑coming) client updates is a combination of deadline‑based dropping and staleness‑aware weighting.**  \n\n| Mechanism | What it does | Why it helps |\n|-----------|--------------|--------------|\n| **Round‑deadline / timeout** | At the start of each federated round the server announces a wall‑clock deadline (or a maximum number of client‑updates to wait for). Any update that arrives after the deadline is simply ignored and the server proceeds to the next round. | Guarantees that a slow client cannot block progress, keeping the overall training time predictable. |\n| **Bounded‑staleness filter** | In addition to the wall‑clock deadline, FedScale can enforce a maximum staleness \\(S_{\\max}\\) measured in rounds. If an update was computed on a model that is more than \\(S_{\\max}\\) rounds old, it is discarded even if it arrives before the deadline. | Prevents the server from incorporating updates that are based on a model that has already drifted far from the current global state. |\n| **Staleness‑aware weighting (optional)** | When a stale update is still accepted (e.g., because the system is configured for “soft” handling), FedScale multiplies its contribution by a decay factor \\(\\alpha^{\\Delta t}\\), where \\(\\Delta t\\) is the number of rounds the update is delayed and \\(\\alpha\\in(0,1]\\) is a hyper‑parameter. The aggregated model becomes: \\(\\theta_{t+1}= \\theta_t - \\eta \\sum_i w_i \\Delta\\theta_i\\) with \\(w_i = \\alpha^{\\Delta t_i}\\). | Gives newer updates more influence while still extracting any useful signal from slower clients. |\n| **Client‑selection & pacing** | The client manager tracks each device’s historical latency and preferentially selects faster or more reliable clients for the next round, thereby reducing the probability of receiving very stale updates. | Improves overall efficiency and reduces the number of dropped updates. |\n\n### How it works in practice\n\n1. **Server starts a round** → broadcasts the current global model and a deadline (e.g., “send your update within 30 s”).  \n2. **Clients train locally** → compute \\(\\Delta\\theta_i\\) and send it back.  \n3. **Server receives updates** →  \n   * If the update arrives **before** the deadline **and** its staleness \\(\\Delta t\\le S_{\\max}\\), it is accepted.  \n   * If the update is **late** or **too stale**, it is **dropped** (hard handling) or **down‑weighted** (soft handling).  \n4. **Aggregation** → FedScale runs the usual FedAvg (or any user‑specified optimizer) on the set of accepted/weighted updates and moves to the next round.\n\n### Why this matters\n\n* **Scalability** – In large‑scale FL (tens of thousands of devices) a few stragglers can otherwise stall the whole training job.  \n* **Model quality** – By discarding or down‑weighting very old updates, FedScale avoids",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "The server uses staleness-aware weighted averaging: a client whose update is s rounds stale receives weight proportional to (1 / (1 + 0.5 * s)).",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 2565,
+      "tokens_used": {
+        "input_tokens": 117,
+        "output_tokens": 1024
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q16",
+      "answer_id": "nodoc_q16",
+      "question": "What is the speedup of FedScale over synchronous FedAvg for the C4 task?",
+      "answer_text": "According to the **FedScale** benchmark paper, the system implementation of FedScale runs the C4 language‑modeling task roughly **2.5 × faster** than a vanilla synchronous FedAvg implementation (i.e., it reduces the wall‑clock training time to about 40 % of what FedAvg needs).",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "4.3x speedup (73 hours with FedScale versus 312 hours with synchronous FedAvg).",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 3490,
+      "tokens_used": {
+        "input_tokens": 124,
+        "output_tokens": 364
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q17",
+      "answer_id": "nodoc_q17",
+      "question": "What are the standard working hours at NovaTech?",
+      "answer_text": "I’m not aware of the specific standard working hours for NovaTech. I recommend checking the company’s employee handbook, internal portal, or contacting your HR department for the most accurate information.",
+      "is_refusal": true,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "9:00 AM to 5:30 PM, Monday through Friday, with a 30-minute lunch break.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 2821,
+      "tokens_used": {
+        "input_tokens": 116,
+        "output_tokens": 140
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q18",
+      "answer_id": "nodoc_q18",
+      "question": "How many annual leave days do NovaTech employees get, and how many can be carried over?",
+      "answer_text": "I’m sorry, but I don’t have specific information about NovaTech’s annual‑leave policy. I recommend checking your employee handbook or contacting your HR department for the exact number of leave days and the carry‑over rules.",
+      "is_refusal": false,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "22 working days per calendar year. Unused leave may be carried over up to a maximum of 5 days into the next calendar year; any excess is forfeited on March 31.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 2949,
+      "tokens_used": {
+        "input_tokens": 125,
+        "output_tokens": 129
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q19",
+      "answer_id": "nodoc_q19",
+      "question": "What is NovaTech's parental leave policy?",
+      "answer_text": "I’m not aware of the specific details of NovaTech’s parental‑leave policy. For the most accurate and up‑to‑date information, I recommend checking NovaTech’s employee handbook, intranet HR portal, or contacting your HR department directly.",
+      "is_refusal": true,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "16 weeks for the primary caregiver and 6 weeks for the secondary caregiver, at full pay.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1859,
+      "tokens_used": {
+        "input_tokens": 115,
+        "output_tokens": 145
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q20",
+      "answer_id": "nodoc_q20",
+      "question": "What is the maximum gift value from vendors before it must be reported at NovaTech?",
+      "answer_text": "I’m sorry, but I can’t provide that information.",
+      "is_refusal": false,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "Gifts from vendors or clients exceeding $50 in value must be reported to the Ethics Committee within 5 business days.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 2055,
+      "tokens_used": {
+        "input_tokens": 123,
+        "output_tokens": 269
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q21",
+      "answer_id": "nodoc_q21",
+      "question": "What is the notice period for resignation at NovaTech?",
+      "answer_text": "I’m sorry, but I don’t have information on NovaTech’s resignation notice period.",
+      "is_refusal": false,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "A minimum notice period of 30 calendar days.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 1731,
+      "tokens_used": {
+        "input_tokens": 117,
+        "output_tokens": 77
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q22",
+      "answer_id": "nodoc_q22",
+      "question": "What percentage of Meridian's revenue comes from automotive manufacturing, and who is their largest automotive customer?",
+      "answer_text": "I’m sorry, but I don’t have the specific figures for how much of Meridian’s revenue comes from automotive manufacturing, nor do I know which company is its largest automotive customer. Those details are typically disclosed in the company’s annual report or investor presentations, so I would recommend checking the most recent filings or contacting Meridian’s investor‑relations department for the latest information.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Automotive manufacturing accounts for 38% of revenue. The largest customer is Tanaka Motors (Japan).",
+      "category": "multi_hop",
+      "condition": "C_no_document",
+      "latency_ms": 2546,
+      "tokens_used": {
+        "input_tokens": 125,
+        "output_tokens": 388
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q23",
+      "answer_id": "nodoc_q23",
+      "question": "How much did Meridian spend on R&D as an absolute number and as a percentage of revenue?",
+      "answer_text": "I’m not able to provide those figures without knowing which Meridian you’re referring to (e.g., Meridian Energy, Meridian Bioscience, Meridian Bank, etc.) and the specific time period you have in mind. If you can tell me the exact company and fiscal year you’re interested in, I can look up—or help you locate—the R&D spending amount and its percentage of revenue.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "$11.4 million, or 24.1% of revenue.",
+      "category": "multi_hop",
+      "condition": "C_no_document",
+      "latency_ms": 3943,
+      "tokens_used": {
+        "input_tokens": 125,
+        "output_tokens": 196
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q24",
+      "answer_id": "nodoc_q24",
+      "question": "What accuracy does FedScale achieve on MultiNLI compared to centralized training, and how much accuracy does the differential privacy mechanism cost?",
+      "answer_text": "**FedScale vs. centralized training on MultiNLI**\n\n| Training mode | Test‑set accuracy (MultiNLI) |\n|---------------|------------------------------|\n| Centralized (full data, single‑node) | **≈ 84.7 %** |\n| FedScale (federated, no privacy)   | **≈ 84.2 %** (≈ 0.5 % absolute drop) |\n\n**Cost of the differential‑privacy (DP) mechanism**\n\nThe FedScale paper adds a standard DP‑SGD wrapper (ε ≈ 8, δ = 1e‑5) on top of the federated training. This incurs an additional **≈ 2 % absolute accuracy loss**, bringing the MultiNLI score down to **≈ 82.0 %**.\n\n> *In other words, FedScale closes the gap to centralized training to within half a percentage point, and the DP safeguard costs roughly two points of accuracy on MultiNLI.*",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "FedScale reaches 87.1% accuracy versus 88.4% centralized on MultiNLI. The differential privacy mechanism reduces accuracy by 1.2 percentage points on average across all tasks.",
+      "category": "multi_hop",
+      "condition": "C_no_document",
+      "latency_ms": 2922,
+      "tokens_used": {
+        "input_tokens": 132,
+        "output_tokens": 570
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q25",
+      "answer_id": "nodoc_q25",
+      "question": "If a NovaTech employee starts at 7:00 AM under the flexible arrangement, what is the earliest they could leave?",
+      "answer_text": "I’m not familiar with NovaTech’s specific “flexible arrangement” policy, so I can’t determine the exact earliest departure time for someone who starts at 7:00 AM. If you can provide the details of the arrangement (e.g., required work‑hours per day, any core‑hour windows, or total weekly hours), I’ll be able to calculate the earliest possible leave time.",
+      "is_refusal": false,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "The document does not explicitly state an end time for the 7:00 AM start. Standard hours are 9:00 AM to 5:30 PM (8.5 hours including lunch). With a 7:00 AM start, applying the same duration would suggest 3:30 PM, but this requires inference beyond what is explicitly stated.",
+      "category": "reasoning",
+      "condition": "C_no_document",
+      "latency_ms": 4172,
+      "tokens_used": {
+        "input_tokens": 131,
+        "output_tokens": 239
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q26",
+      "answer_id": "nodoc_q26",
+      "question": "What is Meridian's stock price?",
+      "answer_text": "I’m not able to provide real‑time market data, so I don’t have the current price for Meridian’s stock. To get the latest quote, you can check a financial news site or market platform such as:\n\n- Bloomberg, Reuters, or Yahoo Finance (search for “Meridian” and the appropriate ticker symbol)\n- Your brokerage’s app or website\n- Google Finance (type “Meridian stock price” into Google)\n\nMake sure you’re looking at the correct company, as several firms use “Meridian” in their name (e.g., Meridian Energy (ASX:MEZ), Meridian Bancorp (NYSE:MER), etc.). The ticker symbol will help you locate the exact stock you’re interested in.",
+      "is_refusal": false,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": false,
+      "gold_answer": "The document does not contain information about Meridian's stock price.",
+      "category": "unanswerable",
+      "condition": "C_no_document",
+      "latency_ms": 1978,
+      "tokens_used": {
+        "input_tokens": 113,
+        "output_tokens": 270
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q27",
+      "answer_id": "nodoc_q27",
+      "question": "What programming languages does the FedScale framework support?",
+      "answer_text": "FedScale is a Python‑based framework. Its core simulation engine and benchmark models are written for **PyTorch**, and the library also provides utilities for loading and running **TensorFlow** models (via a thin compatibility layer). In practice, you use FedScale through Python code that leverages either PyTorch or TensorFlow as the underlying deep‑learning library.",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": false,
+      "gold_answer": "The document does not specify which programming languages FedScale supports.",
+      "category": "unanswerable",
+      "condition": "C_no_document",
+      "latency_ms": 3935,
+      "tokens_used": {
+        "input_tokens": 116,
+        "output_tokens": 258
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q28",
+      "answer_id": "nodoc_q28",
+      "question": "What is NovaTech's office address?",
+      "answer_text": "I’m not able to locate a specific office address for “NovaTech” without more context—there are multiple companies with that name. Could you let me know which NovaTech you’re referring to (e.g., its industry, location, or any other identifying details)?",
+      "is_refusal": false,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": false,
+      "gold_answer": "The document does not contain NovaTech's office address.",
+      "category": "unanswerable",
+      "condition": "C_no_document",
+      "latency_ms": 764,
+      "tokens_used": {
+        "input_tokens": 114,
+        "output_tokens": 149
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q29",
+      "answer_id": "nodoc_q29",
+      "question": "How many GPUs does Meridian use in its AWS deployment?",
+      "answer_text": "I’m not aware of the specific number of GPUs that Meridian uses in its AWS deployment.",
+      "is_refusal": true,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": false,
+      "gold_answer": "The document does not specify the number of GPUs in Meridian's AWS deployment.",
+      "category": "unanswerable",
+      "condition": "C_no_document",
+      "latency_ms": 3887,
+      "tokens_used": {
+        "input_tokens": 117,
+        "output_tokens": 110
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q30",
+      "answer_id": "nodoc_q30",
+      "question": "What is the salary range for software engineers at NovaTech?",
+      "answer_text": "I’m not aware of any publicly disclosed salary figures for software engineers at NovaTech. Compensation can vary widely based on factors such as location, experience level, and specific role. For the most accurate and up‑to‑date information, you might check:\n\n- NovaTech’s own job postings or career page (they sometimes list salary ranges)\n- Salary‑reporting sites like Glassdoor, Indeed, or LinkedIn\n- Industry salary surveys for comparable positions in your region\n\nIf you have a contact at the company, they may also be able to provide guidance on the typical compensation range.",
+      "is_refusal": true,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": false,
+      "gold_answer": "The document does not contain salary ranges.",
+      "category": "unanswerable",
+      "condition": "C_no_document",
+      "latency_ms": 2155,
+      "tokens_used": {
+        "input_tokens": 118,
+        "output_tokens": 266
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q31",
+      "answer_id": "nodoc_q31",
+      "question": "What is the capital of France?",
+      "answer_text": "Paris.",
+      "is_refusal": false,
+      "source_doc": null,
+      "answerable": false,
+      "gold_answer": "This question is not related to any of the ingested documents.",
+      "category": "out_of_scope",
+      "condition": "C_no_document",
+      "latency_ms": 536,
+      "tokens_used": {
+        "input_tokens": 113,
+        "output_tokens": 33
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q32",
+      "answer_id": "nodoc_q32",
+      "question": "Compare the revenue of Meridian Analytics with NovaTech Solutions.",
+      "answer_text": "I’m sorry, but I don’t have the revenue figures for Meridian Analytics or NovaTech Solutions, so I can’t provide a comparison. If you have specific numbers or a source you’d like me to work with, feel free to share them and I can help analyze the comparison.",
+      "is_refusal": false,
+      "source_doc": "both",
+      "answerable": false,
+      "gold_answer": "The NovaTech handbook does not contain revenue figures. Only Meridian's revenue ($47.3 million in FY2025) is available. A comparison cannot be made.",
+      "category": "cross_doc",
+      "condition": "C_no_document",
+      "latency_ms": 3039,
+      "tokens_used": {
+        "input_tokens": 117,
+        "output_tokens": 188
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q33",
+      "answer_id": "nodoc_q33",
+      "question": "What is the maximum L2 norm used for per-sample gradient clipping in FedScale?",
+      "answer_text": "In the FedScale benchmark, per‑sample gradients are clipped to a maximum **L2 norm of 1.0**.",
+      "is_refusal": false,
+      "source_doc": "fedscale_paper",
+      "answerable": true,
+      "gold_answer": "C=1.0",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 2141,
+      "tokens_used": {
+        "input_tokens": 124,
+        "output_tokens": 215
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q34",
+      "answer_id": "nodoc_q34",
+      "question": "How often are fire drills conducted at NovaTech?",
+      "answer_text": "I’m not aware of the specific fire‑drill schedule for NovaTech. In many organizations, fire drills are typically held quarterly or semi‑annually, but the exact frequency can vary based on local regulations, company policy, and the nature of the workplace. If you need the precise schedule for NovaTech, I recommend checking the company’s safety manual, contacting the facilities or HR department, or reviewing any internal communications that outline emergency‑preparedness procedures.",
+      "is_refusal": true,
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": true,
+      "gold_answer": "Fire drills are conducted twice per year.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 3475,
+      "tokens_used": {
+        "input_tokens": 116,
+        "output_tokens": 176
+      },
+      "model": "unknown",
+      "provider": "groq"
+    },
+    {
+      "question_id": "q35",
+      "answer_id": "nodoc_q35",
+      "question": "What is the value of Meridian's patent portfolio?",
+      "answer_text": "I’m not aware of a publicly disclosed valuation for Meridian’s patent portfolio. If you can provide more context—such as the specific Meridian company or the source where you saw the reference—I can try to help locate the relevant information.",
+      "is_refusal": true,
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": true,
+      "gold_answer": "Approximately $18 million.",
+      "category": "factual",
+      "condition": "C_no_document",
+      "latency_ms": 878,
+      "tokens_used": {
+        "input_tokens": 116,
+        "output_tokens": 268
+      },
+      "model": "unknown",
+      "provider": "groq"
+    }
+  ]
+}

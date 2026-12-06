@@ -142,18 +142,15 @@ async def ingest_pdf(file: UploadFile = File(...), exclude_pages: str = Form("")
             all_chunks.extend(text_chunks)
             all_embeddings.extend(text_embeddings)
 
+        # ─────────────────────────────────────────────────────────────────
+        # Visual pages: ALWAYS run OCR/Vision so the LLM gets readable text.
+        # If ColPali is enabled, ADDITIONALLY index them in the visual vector
+        # store for better page-level retrieval (fused at query time).
+        # ─────────────────────────────────────────────────────────────────
         visual_chunk_count = 0
         visual_results = None
-        if COLPALI_ENABLED and visual_pages_info:
-            from colpali_processor import process_visual_pages
-            from vector_store import add_visual_chunks
-            visual_chunks, visual_embeddings = process_visual_pages(
-                str(save_path), visual_pages_info, doc_id
-            )
-            if visual_chunks:
-                add_visual_chunks(visual_chunks, visual_embeddings)
-            visual_chunk_count = len(visual_chunks)
-        elif visual_pages_info:
+        colpali_indexed_pages = 0
+        if visual_pages_info:
             from image_extractor import extract_visual_pages
             visual_results = extract_visual_pages(
                 pdf_path=str(save_path),
@@ -168,6 +165,22 @@ async def ingest_pdf(file: UploadFile = File(...), exclude_pages: str = Form("")
                 visual_chunk_count = len(visual_results["chunks"])
             if visual_results.get("warnings"):
                 warnings.extend(visual_results["warnings"])
+
+            # Additionally, embed visual pages with ColPali for page-level retrieval.
+            if COLPALI_ENABLED:
+                try:
+                    from colpali_processor import process_visual_pages
+                    from vector_store import add_visual_chunks
+                    cp_chunks, cp_embeddings = process_visual_pages(
+                        str(save_path), visual_pages_info, doc_id
+                    )
+                    if cp_chunks:
+                        add_visual_chunks(cp_chunks, cp_embeddings)
+                        colpali_indexed_pages = len(cp_chunks)
+                        logger.info(f"ColPali indexed {colpali_indexed_pages} visual pages for {doc_id}")
+                except Exception as e:
+                    logger.warning(f"ColPali indexing failed for {doc_id}: {e}", exc_info=True)
+                    warnings.append(f"ColPali indexing skipped: {e}")
 
         if not all_chunks:
             if visual_pages_info:
@@ -196,6 +209,8 @@ async def ingest_pdf(file: UploadFile = File(...), exclude_pages: str = Form("")
             "chunks_count": len(all_chunks),
             "text_chunks": len(text_chunks),
             "visual_chunks": visual_chunk_count,
+            "colpali_indexed_pages": colpali_indexed_pages,
+            "colpali_enabled": COLPALI_ENABLED,
             "total_pages": len(pages),
             "text_pages": len(text_pages_info),
             "visual_pages": len(visual_pages_info),
@@ -1060,6 +1075,121 @@ def run_consistency_test(body: dict = {}):
         "consistency_score": round(answers.count(most_common) / n, 2),
         "answers": [{"run": i + 1, "answer": a[:300]} for i, a in enumerate(answers)],
         "most_common_count": answers.count(most_common),
+    }
+
+
+@app.post("/api/baseline")
+def baseline_no_doc(body: dict):
+    """Baseline: answer using LLM alone (no retrieval, no doc context)."""
+    from llm_provider import call_llm_raw, get_llm_provider, get_model_name
+
+    query = (body.get("query") or "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="Query is required")
+
+    system_prompt = (
+        "You are a helpful AI assistant. Answer the user's question using your own "
+        "training knowledge. Be concise and factual. Do not refuse — give your best "
+        "answer, even if you are not 100% sure. Do NOT mention that you have no documents."
+    )
+
+    start = time.time()
+    try:
+        result = call_llm_raw(system_prompt, query, temperature=0, max_tokens=400)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Baseline LLM call failed: {e}")
+
+    return {
+        "answer": result.get("text", ""),
+        "provider": get_llm_provider(),
+        "model": get_model_name(),
+        "input_tokens": result.get("input_tokens", 0),
+        "output_tokens": result.get("output_tokens", 0),
+        "latency_ms": int((time.time() - start) * 1000),
+        "mode": "no-doc",
+    }
+
+
+@app.post("/api/baseline-fulldoc")
+def baseline_full_doc(body: dict):
+    """Baseline: give the LLM the FULL document (no RAG retrieval/chunking)."""
+    from llm_provider import call_llm_raw, get_llm_provider, get_model_name
+    from vector_store import get_collection
+
+    query = (body.get("query") or "").strip()
+    doc_id = (body.get("doc_id") or "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="Query is required")
+
+    collection = get_collection()
+    where_clause = {"doc_id": doc_id} if doc_id else None
+    data = collection.get(where=where_clause, include=["documents", "metadatas"])
+
+    if not data["ids"]:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No document chunks found" + (f" for doc_id: {doc_id}" if doc_id else ""),
+        )
+
+    rows = []
+    for i in range(len(data["ids"])):
+        meta = data["metadatas"][i] or {}
+        rows.append({
+            "page_num": meta.get("page_num", 0),
+            "text": data["documents"][i],
+        })
+    rows.sort(key=lambda r: (r["page_num"], len(r["text"])))
+
+    MAX_CHARS = 30000
+    pieces = []
+    total = 0
+    truncated = False
+    current_page = None
+    for row in rows:
+        if row["page_num"] != current_page:
+            page_header = f"\n--- Page {row['page_num']} ---\n"
+            if total + len(page_header) + len(row["text"]) > MAX_CHARS:
+                truncated = True
+                break
+            pieces.append(page_header)
+            total += len(page_header)
+            current_page = row["page_num"]
+        if total + len(row["text"]) > MAX_CHARS:
+            truncated = True
+            break
+        pieces.append(row["text"] + "\n")
+        total += len(row["text"]) + 1
+    full_text = "".join(pieces)
+
+    system_prompt = (
+        "You are a helpful AI assistant. The user will give you a document and a question. "
+        "Answer the question using the document provided. Be concise and factual. "
+        "Do not refuse — give your best answer based on the document."
+    )
+    user_message = (
+        f"DOCUMENT:\n{full_text}\n\n"
+        f"QUESTION: {query}\n\n"
+        f"Answer the question based on the document above."
+    )
+
+    start = time.time()
+    try:
+        result = call_llm_raw(system_prompt, user_message, temperature=0, max_tokens=500)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Full-doc baseline failed: {e}")
+
+    return {
+        "answer": result.get("text", ""),
+        "provider": get_llm_provider(),
+        "model": get_model_name(),
+        "input_tokens": result.get("input_tokens", 0),
+        "output_tokens": result.get("output_tokens", 0),
+        "latency_ms": int((time.time() - start) * 1000),
+        "doc_id": doc_id or "all",
+        "doc_chars_used": total,
+        "doc_truncated": truncated,
+        "pages_included": len(set(r["page_num"] for r in rows)),
+        "mode": "full-doc",
     }
 
 

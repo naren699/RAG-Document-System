@@ -24,8 +24,17 @@ backend/.venv/
 chroma_db/
 backend/chroma_db/
 
-# Data files (PDFs are local only)
+# Uploaded PDFs & rendered page images (user content, large)
+backend/uploads/
+backend/page_images/
 data/
+
+# User feedback (may contain user content)
+backend/feedback.jsonl
+
+# Eval scratch — keep committed results, ignore in-progress runs
+backend/eval/runs/
+backend/eval/__pycache__/
 
 # IDE
 .vscode/
@@ -49,3 +58,10 @@ frontend/.env
 
 # Jupyter
 .ipynb_checkpoints/
+
+# HuggingFace / ColPali model cache (5GB+ — never commit)
+.cache/
+**/.cache/huggingface/
+
+# Claude outputs dir (local scratch)
+Claude outputs/

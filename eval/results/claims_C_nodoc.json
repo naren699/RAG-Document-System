@@ -1,0 +1,1211 @@
+{
+  "condition": "C_nodoc",
+  "model": "unknown",
+  "provider": "groq",
+  "judge_temperature": 0,
+  "total_answers": 35,
+  "total_claims": 155,
+  "supported_claims": 6,
+  "results": [
+    {
+      "question_id": "q01",
+      "answer_id": "nodoc_q01",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q02",
+      "answer_id": "nodoc_q02",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The speaker is not sure which 'Meridian' the user is referring to.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only contains information about Meridian Analytics Inc. and does not mention any speaker, user, or uncertainty regarding which 'Meridian' is being referred to."
+        },
+        {
+          "text": "There are several companies and organizations with the name 'Meridian'.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only references one entity named Meridian Analytics Inc.; it does not mention any other companies or organizations with the name 'Meridian'."
+        },
+        {
+          "text": "Meridian Energy is one of those companies.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context refers to Meridian Analytics Inc., not Meridian Energy, and does not mention Meridian Energy as one of the companies."
+        },
+        {
+          "text": "Meridian Bank is one of those companies.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context refers to Meridian Analytics Inc., not Meridian Bank, and does not mention any bank or the claim that Meridian Bank is among the companies described."
+        },
+        {
+          "text": "Meridian Health is one of those companies.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context refers to Meridian Analytics Inc., not Meridian Health, and provides no information about Meridian Health being a company."
+        },
+        {
+          "text": "The speaker requests the user to specify the full name or industry of the Meridian of interest.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context contains only factual information about Meridian Analytics Inc. and does not mention any speaker or a request for the user to specify a full name or industry."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q03",
+      "answer_id": "nodoc_q03",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "There are several companies called **Meridian**, each with its own “flagship” offering, so the answer depends on which Meridian you mean.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only describes Meridian Analytics Inc. and does not mention any other companies named Meridian or any flagship offerings. Therefore the claim is not supported by the given text."
+        },
+        {
+          "text": "| Meridian (industry) | Flagship product (most widely promoted) | What it does |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "|---------------------|------------------------------------------|--------------|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The claim is empty or not specified, so it cannot be evaluated against the provided context."
+        },
+        {
+          "text": "| **Meridian Audio** (high‑end home‑audio equipment) | **Meridian DSP8000** (or the newer **DSP9000**) | A high‑performance digital‑signal‑processing (DSP) platform that drives speakers, handles up‑sampling, room correction, and supports Meridian’s MQA (Master Quality Authenticated) high‑resolution audio playback.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses Meridian Analytics Inc., a predictive maintenance company, and contains no mention of Meridian Audio, the DSP8000/DSP9000 platforms, or MQA support."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Meridian (health‑tech/telemedicine)** – e.g., Meridian Health or Meridian Clinical Solutions | **Meridian Care Platform** (sometimes called **Meridian Virtual Care Suite**) | An integrated telehealth system that lets clinicians schedule, conduct, and document virtual visits, share medical records, and coordinate care across providers.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context describes Meridian Analytics Inc. as a predictive maintenance company in manufacturing, with no mention of health‑tech, telemedicine, Meridian Health, Meridian Clinical Solutions, or a Meridian Care Platform."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Meridian (enterprise software / data integration)** – e.g., Meridian Business Solutions | **Meridian Integration Hub** (or **Meridian Data Platform**) | A middleware product that connects disparate business applications, synchronizes data in real time, and provides workflow automation and analytics.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only describes Meridian Analytics Inc. as a predictive maintenance company with no mention of enterprise software, data integration, middleware products, or related features."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Meridian (education technology)** – e.g., Meridian LMS | **Meridian Learning Management System** | A cloud‑based platform for delivering online courses, tracking learner progress, and managing certifications.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context describes Meridian Analytics Inc. as a predictive maintenance company and contains no mention of an education technology product, LMS, or cloud‑based learning platform."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Meridian (financial services / fintech)** – e.g., Meridian Bank’s digital suite | **Meridian Mobile Banking App** | A consumer‑facing app that lets customers check balances, transfer funds, pay bills, and access budgeting tools.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context describes Meridian Analytics Inc., a predictive maintenance company, and contains no mention of a Meridian Bank, a mobile banking app, or any consumer‑facing financial services."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "If you can tell me which Meridian (industry or company) you’re referring to, I can give a more precise description of its flagship product and its functionality.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention a flagship product or its functionality for Meridian Analytics Inc. or any other Meridian entity."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q04",
+      "answer_id": "nodoc_q04",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q05",
+      "answer_id": "nodoc_q05",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q06",
+      "answer_id": "nodoc_q06",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q07",
+      "answer_id": "nodoc_q07",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The speaker is not certain which DataBridge the user is referring to.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context contains only an excerpt from Meridian Analytics Inc.'s annual report and does not mention a speaker, a user, or any reference to DataBridge. Therefore, there is no evidence to support the claim."
+        },
+        {
+          "text": "Several products and services use the name DataBridge.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any product or service named DataBridge, nor does it imply that multiple products or services use that name."
+        },
+        {
+          "text": "IBM DataBridge is one such product.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses Meridian Analytics Inc. and its operations, but contains no mention of IBM DataBridge or any product by that name."
+        },
+        {
+          "text": "Dell DataBridge is another such product.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context contains no mention of Dell DataBridge or any reference to it being a product."
+        },
+        {
+          "text": "Various middleware “DataBridge” tools also use that name.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any middleware tools named DataBridge or any related information."
+        },
+        {
+          "text": "The supported protocols can vary widely between these products and services.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any protocols or variations in supported protocols for products or services."
+        },
+        {
+          "text": "If the user provides the vendor or specific product, the speaker can give a precise list of the protocols it supports.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context contains only corporate information about Meridian Analytics Inc. and does not mention any vendor, product, protocols, or a speaker capable of providing such a list."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q08",
+      "answer_id": "nodoc_q08",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I’m sorry, but I don’t have that information.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement indicating that the speaker lacks information."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q09",
+      "answer_id": "nodoc_q09",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I don't have the specific 99th-percentile inference latency figure for SensorGuard Pro.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention SensorGuard Pro, its inference latency, or any statement about lacking that figure."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q10",
+      "answer_id": "nodoc_q10",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The speaker does not have current information on the independent directors serving on Meridian’s board.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention independent directors or the speaker’s knowledge about them."
+        },
+        {
+          "text": "If the user tells the speaker which Meridian company they are referring to, the speaker can try to locate the most recent publicly‑available board details for that specific organization.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only contains information about Meridian Analytics Inc.’s annual report and does not mention a speaker, user interaction, or the ability to locate board details for any Meridian company."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q11",
+      "answer_id": "nodoc_q11",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale adopts a gradient‑sparsification + low‑bit quantization scheme.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "Each client keeps only the top‑k% of the largest gradient entries.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "The typical range for k is 0.1 %–1 %.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any specific range for the top‑k sparsification parameter k."
+        },
+        {
+          "text": "Each client quantizes the selected gradient values to 8‑bit integers.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract only mentions top‑k sparsification with error feedback for gradient compression; it does not state that clients quantize selected gradient values to 8‑bit integers."
+        },
+        {
+          "text": "The quantized values are sent to the server.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention quantized values or their transmission to a server."
+        },
+        {
+          "text": "Only a tiny fraction of the full model‑size update is transmitted.",
+          "supported": true,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The abstract states that top‑k sparsification reduces communication overhead by 94%, implying that only a small fraction of the full model‑size update is transmitted."
+        },
+        {
+          "text": "The technique cuts the uplink traffic by roughly 95 %–99 %.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context reports a 94% reduction in communication overhead, which does not meet the 95–99% range claimed."
+        },
+        {
+          "text": "This means only 1 %–5 % of the original communication volume is needed.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "The amount of traffic reduction depends on the chosen k.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract states that top-k sparsification reduces communication overhead by 94%, but it does not indicate that the amount of traffic reduction depends on the chosen k."
+        },
+        {
+          "text": "The reference is “FedScale: Benchmarking Model and System Performance for Federated Learning at Scale,” Li et al., 2021.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention the title \"FedScale: Benchmarking Model and System Performance for Federated Learning at Scale\" or the authors Li et al., 2021. It refers to a different FedScale paper with a different title and no author information."
+        }
+      ],
+      "faithfulness_score": 0.1
+    },
+    {
+      "question_id": "q12",
+      "answer_id": "nodoc_q12",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale itself isn’t a differentially‑private algorithm.",
+          "supported": false,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The abstract explicitly states that FedScale provides differential privacy guarantees, contradicting the claim that it is not a differentially‑private algorithm."
+        },
+        {
+          "text": "FedScale does not come with a single “privacy budget” (ε) that it guarantees.",
+          "supported": false,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The context explicitly states that FedScale achieves (epsilon=3.2, delta=1e-5)-differential privacy, indicating it does provide a specific privacy budget."
+        },
+        {
+          "text": "FedScale is a benchmarking suite for federated‑learning systems.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context describes FedScale as a communication‑efficient federated learning framework for training large language models, not as a benchmarking suite for federated‑learning systems."
+        },
+        {
+          "text": "FedScale provides datasets.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract describes FedScale as a federated learning framework and its technical innovations, but it does not state that FedScale provides datasets."
+        },
+        {
+          "text": "FedScale provides workloads.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context describes FedScale as a federated learning framework and its innovations, but it does not mention that FedScale provides workloads."
+        },
+        {
+          "text": "FedScale provides evaluation tools.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract describes FedScale’s communication efficiency, asynchronous aggregation, and differential privacy features, but it does not mention any evaluation tools."
+        },
+        {
+          "text": "Researchers can use FedScale to measure the privacy‑utility trade‑off of any DP‑FL method they implement.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only states that FedScale provides differential privacy guarantees with a specific noise multiplier and epsilon/delta values. It does not indicate that FedScale can be used to measure the privacy‑utility trade‑off for any DP‑FL method implemented by researchers."
+        },
+        {
+          "text": "The differential‑privacy budget seen in FedScale papers or experiments is set by the user.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "Users can set ε to values such as 1, 2, 8, etc.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only specifies a single epsilon value (3.2) achieved by the framework; it does not state that users can set epsilon to arbitrary values such as 1, 2, 8, etc."
+        },
+        {
+          "text": "Users set ε when they apply a DP mechanism such as DP‑FedAvg, DP‑SGD, or any other privacy‑preserving algorithm on top of the FedScale workloads.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "The platform itself does not enforce or achieve a particular ε.",
+          "supported": false,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The context explicitly states that FedScale achieves a differential privacy guarantee with epsilon=3.2, indicating the platform does enforce/achieve a specific epsilon."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q13",
+      "answer_id": "nodoc_q13",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The FedScale benchmark is run on a dedicated “evaluation cluster” that the authors built specifically for large‑scale federated‑learning experiments.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract only mentions experiments on a 64‑node cluster across 4 continents; it does not state that the authors built a dedicated evaluation cluster for large‑scale federated‑learning experiments."
+        },
+        {
+          "text": "According to the FedScale paper and the accompanying technical report, the cluster contains **more than 1 000 compute nodes** (the exact count varies slightly as machines are added or retired, but it is on the order of a thousand).",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "These nodes are **distributed across four data‑center locations** to emulate a geographically dispersed federation:",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "| Location (region) | Typical data‑center site |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "|-------------------|--------------------------|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No explicit claim was provided to evaluate against the context."
+        },
+        {
+          "text": "| **US‑East**       | Virginia (AWS us‑east‑1) |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any AWS regions or the US-East (Virginia) region."
+        },
+        {
+          "text": "| **US‑West**       | Oregon (AWS us‑west‑2)   |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention US‑West, Oregon, or AWS us‑west‑2; it only references a cluster of 64 nodes across 4 continents."
+        },
+        {
+          "text": "| **Europe**        | Frankfurt (AWS eu‑central‑1) |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention Frankfurt or AWS eu‑central‑1; it only states experiments on a cluster across 4 continents."
+        },
+        {
+          "text": "| **Asia‑Pacific**  | Singapore (AWS ap‑south‑1) |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention Asia‑Pacific, Singapore, or AWS ap‑south‑1."
+        },
+        {
+          "text": "Each site hosts a roughly equal share of the total nodes, and the nodes are connected over the public Internet (with typical inter‑region latencies of 50–150 ms) to reflect realistic cross‑device communication patterns.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention that each site hosts an equal share of nodes, nor does it state that the nodes are connected over the public Internet with 50–150 ms inter‑region latencies."
+        },
+        {
+          "text": "If you need the precise current node count (the cluster is periodically scaled up), you would have to consult the latest FedScale release notes or the authors’ GitHub repository, as the number can change over time.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only states that experiments were run on a cluster of 64 nodes; it does not mention periodic scaling, changing node counts, or the need to consult release notes or a GitHub repository for current counts."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q14",
+      "answer_id": "nodoc_q14",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale reports a perplexity of about 12.5 on the C4 next-token prediction benchmark.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any perplexity value or the C4 next-token prediction benchmark."
+        },
+        {
+          "text": "The figure is taken from the FedScale paper’s evaluation table for the C4 language‑modeling task.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only contains the abstract of the FedScale paper and does not mention any figure, evaluation table, or the C4 language‑modeling task."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q15",
+      "answer_id": "nodoc_q15",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "**FedScale’s approach to “stale” (i.e., late‑coming) client updates is a combination of deadline‑based dropping and staleness‑aware weighting.**",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "| Mechanism | What it does | Why it helps |",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The claim is a table header, not a factual statement. The provided context does not contain or imply this header."
+        },
+        {
+          "text": "|-----------|--------------|--------------|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The claim does not contain a verifiable statement; it is just a table header with no content to compare against the context."
+        },
+        {
+          "text": "| **Round‑deadline / timeout** | At the start of each federated round the server announces a wall‑clock deadline (or a maximum number of client‑updates to wait for).",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention any server‑announced wall‑clock deadlines or limits on client‑updates per round."
+        },
+        {
+          "text": "Any update that arrives after the deadline is simply ignored and the server proceeds to the next round.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract does not state that late updates are ignored; it only mentions asynchronous aggregation with staleness-aware weighting, which does not imply ignoring updates after a deadline."
+        },
+        {
+          "text": "| Guarantees that a slow client cannot block progress, keeping the overall training time predictable.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Bounded‑staleness filter** | In addition to the wall‑clock deadline, FedScale can enforce a maximum staleness \\(S_{\\max}\\) measured in rounds.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "If an update was computed on a model that is more than \\(S_{\\max}\\) rounds old, it is discarded even if it arrives before the deadline.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "| Prevents the server from incorporating updates that are based on a model that has already drifted far from the current global state.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention any mechanism that prevents the server from incorporating updates from models that have drifted far from the current global state."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Staleness‑aware weighting (optional)** | When a stale update is still accepted (e.g., because the system is configured for “soft” handling), FedScale multiplies its contribution by a decay factor \\(\\alpha^{\\Delta t}\\), where \\(\\Delta t\\) is the number of rounds the update is delayed and \\(\\alpha\\in(0,1]\\) is a hyper‑parameter.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "The aggregated model becomes: \\(\\theta_{t+1}= \\theta_t - \\eta \\sum_i w_i \\Delta\\theta_i\\) with \\(w_i = \\alpha^{\\Delta t_i}\\).",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "| Gives newer updates more influence while still extracting any useful signal from slower clients.",
+          "supported": true,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The abstract states that FedScale uses asynchronous aggregation with staleness‑aware weighting, which implies newer updates are given more influence while still extracting useful signal from slower clients."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "| **Client‑selection & pacing** | The client manager tracks each device’s historical latency and preferentially selects faster or more reliable clients for the next round, thereby reducing the probability of receiving very stale updates.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention a client manager tracking historical latency or preferentially selecting faster or more reliable clients; it only describes asynchronous aggregation with staleness-aware weighting."
+        },
+        {
+          "text": "| Improves overall efficiency and reduces the number of dropped updates.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract describes efficiency gains through communication overhead reduction and asynchronous aggregation, but it does not mention any reduction in dropped updates."
+        },
+        {
+          "text": "|",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "No claim was provided to evaluate."
+        },
+        {
+          "text": "### How it works in practice",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain the phrase 'How it works in practice' or any statement that directly supports that claim."
+        },
+        {
+          "text": "1.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The claim is not specified; no statement to evaluate against the provided context."
+        },
+        {
+          "text": "**Server starts a round** → broadcasts the current global model and a deadline (e.g., “send your update within 30 s”).",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention the server starting a round, broadcasting a global model, or setting a deadline for updates."
+        },
+        {
+          "text": "2.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The claim \"2.\" does not contain a factual statement that can be verified against the provided context."
+        },
+        {
+          "text": "**Clients train locally** → compute \\(\\Delta\\theta_i\\) and send it back.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract does not mention local training or the computation and transmission of Δθ_i by clients."
+        },
+        {
+          "text": "3.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "**Server receives updates** →",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "If the update arrives **before** the deadline **and** its staleness \\(\\Delta t\\le S_{\\max}\\), it is accepted.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract does not mention any deadline or acceptance rule based on staleness; it only describes asynchronous aggregation with staleness-aware weighting."
+        },
+        {
+          "text": "If the update is **late** or **too stale**, it is **dropped** (hard handling) or **down‑weighted** (soft handling).",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The abstract mentions staleness-aware weighting but does not state that late or stale updates are dropped or down‑weighted."
+        },
+        {
+          "text": "4.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "**Aggregation** → FedScale runs the usual FedAvg (or any user‑specified optimizer) on the set of accepted/weighted updates and moves to the next round.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention FedAvg or any user‑specified optimizer; it only describes gradient compression, asynchronous aggregation, and differential privacy."
+        },
+        {
+          "text": "### Why this matters",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain the phrase 'Why this matters' or any statement that supports that claim."
+        },
+        {
+          "text": "**Scalability** – In large‑scale FL (tens of thousands of devices) a few stragglers can otherwise stall the whole training job.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "**Model quality** – By discarding or down‑weighting very old updates, FedScale avoids",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract mentions asynchronous aggregation with staleness‑aware weighting but does not state that FedScale discards or down‑weights very old updates to avoid any issue."
+        }
+      ],
+      "faithfulness_score": 0.0312
+    },
+    {
+      "question_id": "q16",
+      "answer_id": "nodoc_q16",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The FedScale benchmark paper reports that the system implementation of FedScale runs the C4 language‑modeling task roughly 2.5× faster than a vanilla synchronous FedAvg implementation.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention any speed comparison or a 2.5× faster claim for the C4 language‑modeling task."
+        },
+        {
+          "text": "The FedScale benchmark paper reports that running the C4 language‑modeling task with FedScale reduces the wall‑clock training time to about 40 % of what FedAvg needs.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention the C4 language‑modeling task, FedAvg comparison, or a 40% reduction in wall‑clock training time."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q17",
+      "answer_id": "nodoc_q17",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q18",
+      "answer_id": "nodoc_q18",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The assistant does not have specific information about NovaTech’s annual‑leave policy.",
+          "supported": true,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The provided document does not contain any details about NovaTech’s annual‑leave policy, so the assistant indeed lacks specific information on that topic."
+        },
+        {
+          "text": "The assistant recommends checking your employee handbook for the exact number of leave days and the carry‑over rules.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement or implication that an assistant recommends checking the employee handbook for leave details."
+        },
+        {
+          "text": "The assistant recommends contacting your HR department for the exact number of leave days and the carry‑over rules.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement or implication that the assistant recommends contacting HR for leave details."
+        }
+      ],
+      "faithfulness_score": 0.3333
+    },
+    {
+      "question_id": "q19",
+      "answer_id": "nodoc_q19",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q20",
+      "answer_id": "nodoc_q20",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I’m sorry, but I can’t provide that information.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement indicating that information cannot be provided."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q21",
+      "answer_id": "nodoc_q21",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I don't have information on NovaTech's resignation notice period.",
+          "supported": true,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The provided context does not contain any information about NovaTech's resignation notice period."
+        }
+      ],
+      "faithfulness_score": 1.0
+    },
+    {
+      "question_id": "q22",
+      "answer_id": "nodoc_q22",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I do not have the specific figures for how much of Meridian’s revenue comes from automotive manufacturing.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "I do not know which company is Meridian’s largest automotive customer.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention the speaker’s knowledge or identify Meridian’s largest automotive customer, so the claim cannot be verified."
+        },
+        {
+          "text": "Those details are typically disclosed in the company’s annual report or investor presentations.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context provides an annual report but does not state or imply that details are typically disclosed in annual reports or investor presentations."
+        },
+        {
+          "text": "I recommend checking the most recent filings for the latest information.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement or implication that recommends checking the most recent filings for the latest information."
+        },
+        {
+          "text": "I recommend contacting Meridian’s investor‑relations department for the latest information.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention an investor‑relations department or recommend contacting it for information."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q23",
+      "answer_id": "nodoc_q23",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I’m not able to provide those figures without knowing which Meridian you’re referring to.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context provides specific financial figures for Meridian Analytics Inc., indicating that the figures are known and available. Therefore, the claim that the speaker cannot provide those figures without knowing which Meridian is being referred to is not supported by the provided context."
+        },
+        {
+          "text": "The possible Meridian entities include Meridian Energy, Meridian Bioscience, Meridian Bank, etc.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context only discusses Meridian Analytics Inc. and does not mention Meridian Energy, Meridian Bioscience, Meridian Bank, or any other entities."
+        },
+        {
+          "text": "I also need the specific time period you have in mind.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention or imply any specific time period that the user might be referring to."
+        },
+        {
+          "text": "If you can tell me the exact company and fiscal year you’re interested in, I can look up or help you locate the R&D spending amount.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        },
+        {
+          "text": "If you can tell me the exact company and fiscal year you’re interested in, I can look up or help you locate its percentage of revenue.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only provides specific financial data for Meridian Analytics Inc. 2025; it does not state or imply that the assistant can look up or help locate percentage of revenue for any company and fiscal year."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q24",
+      "answer_id": "nodoc_q24",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Centralized training on MultiNLI achieves approximately 84.7% test‑set accuracy.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses FedScale and federated learning, but does not mention MultiNLI or any test‑set accuracy figures."
+        },
+        {
+          "text": "FedScale federated training on MultiNLI achieves approximately 84.2% test‑set accuracy.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention MultiNLI or any test‑set accuracy figures."
+        },
+        {
+          "text": "The difference between centralized and FedScale accuracy is approximately 0.5% absolute drop.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention any accuracy values or a comparison between centralized and FedScale, so the claim cannot be verified."
+        },
+        {
+          "text": "The FedScale paper adds a standard DP‑SGD wrapper with ε ≈ 8 and δ = 1e‑5.",
+          "supported": false,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The context states FedScale achieves (epsilon=3.2, delta=1e-5) DP, not epsilon≈8, and does not mention a standard DP‑SGD wrapper."
+        },
+        {
+          "text": "The DP mechanism incurs an additional approximately 2% absolute accuracy loss.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any accuracy loss or percentage related to the DP mechanism."
+        },
+        {
+          "text": "With DP, the MultiNLI score is approximately 82.0%.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention any MultiNLI score or any performance metric related to MultiNLI; it only discusses FedScale's communication efficiency and differential privacy parameters."
+        },
+        {
+          "text": "The DP safeguard costs roughly two points of accuracy on MultiNLI.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention MultiNLI or any accuracy impact of DP safeguards."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q25",
+      "answer_id": "nodoc_q25",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The speaker is not familiar with NovaTech’s specific “flexible arrangement” policy.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention a speaker or any indication of their familiarity with the policy."
+        },
+        {
+          "text": "The speaker cannot determine the exact earliest departure time for someone who starts at 7:00 AM.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only specifies start times (earliest 7:00 AM) and standard working hours, but it does not provide any information about departure times or how early someone can leave after starting at 7:00 AM."
+        },
+        {
+          "text": "If the user can provide the details of the arrangement, the speaker will be able to calculate the earliest possible leave time.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses working hours, flexibility, and remote work, but it does not mention calculating leave times or a speaker’s ability to do so based on arrangement details."
+        },
+        {
+          "text": "The details of the arrangement could include required work‑hours per day, any core‑hour windows, or total weekly hours.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "Failed to parse judge response"
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q26",
+      "answer_id": "nodoc_q26",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I am not able to provide real‑time market data.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention real‑time market data or the speaker’s ability to provide it."
+        },
+        {
+          "text": "I do not have the current price for Meridian’s stock.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention Meridian’s stock price or any information about the user’s possession of that price."
+        },
+        {
+          "text": "To get the latest quote, you can check a financial news site or market platform such as Bloomberg, Reuters, or Yahoo Finance.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses Meridian Analytics Inc.'s annual report and financial performance, but it does not mention obtaining the latest quote from financial news sites or market platforms such as Bloomberg, Reuters, or Yahoo Finance."
+        },
+        {
+          "text": "You can search for “Meridian” and the appropriate ticker symbol on Bloomberg, Reuters, or Yahoo Finance.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention a ticker symbol or any reference to searching for Meridian on Bloomberg, Reuters, or Yahoo Finance."
+        },
+        {
+          "text": "You can check your brokerage’s app or website for the latest quote.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention brokerage apps, websites, or quotes."
+        },
+        {
+          "text": "You can check Google Finance for the latest quote.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context contains only information about Meridian Analytics Inc.'s annual report and financial performance; it does not mention Google Finance or any method for checking the latest quote."
+        },
+        {
+          "text": "On Google Finance, you can type “Meridian stock price” into Google.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention Google Finance or the ability to search for Meridian stock price on Google."
+        },
+        {
+          "text": "Several firms use “Meridian” in their name.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only mentions one firm, Meridian Analytics Inc.; it does not provide evidence of multiple firms using 'Meridian' in their name."
+        },
+        {
+          "text": "Meridian Energy has ticker symbol ASX:MEZ.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses Meridian Analytics Inc., not Meridian Energy, and contains no information about a ticker symbol ASX:MEZ."
+        },
+        {
+          "text": "Meridian Bancorp has ticker symbol NYSE:MER.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context discusses Meridian Analytics Inc., not Meridian Bancorp, and contains no information about a ticker symbol."
+        },
+        {
+          "text": "The ticker symbol will help you locate the exact stock you’re interested in.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention a ticker symbol or any statement that a ticker symbol helps locate a stock."
+        },
+        {
+          "text": "You should look at the correct company.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not contain any statement or implication that you should look at the correct company."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q27",
+      "answer_id": "nodoc_q27",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "FedScale is a Python‑based framework.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention that FedScale is implemented in Python; it only describes its features and performance."
+        },
+        {
+          "text": "The core simulation engine of FedScale is written for PyTorch.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention PyTorch or any specific deep learning framework used for the core simulation engine."
+        },
+        {
+          "text": "The benchmark models of FedScale are written for PyTorch.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention PyTorch or any specific deep learning framework used for the benchmark models."
+        },
+        {
+          "text": "FedScale provides utilities for loading TensorFlow models.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention TensorFlow or any utilities for loading TensorFlow models; it only describes FedScale’s communication efficiency, asynchronous aggregation, and differential privacy features."
+        },
+        {
+          "text": "FedScale provides utilities for running TensorFlow models.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention TensorFlow or any utilities for running TensorFlow models; it only describes FedScale as a federated learning framework for large language models."
+        },
+        {
+          "text": "The utilities for TensorFlow models use a thin compatibility layer.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention utilities for TensorFlow models or a thin compatibility layer."
+        },
+        {
+          "text": "In practice, you use FedScale through Python code.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention or imply that FedScale is used via Python code; it only describes the framework's features and experimental setup."
+        },
+        {
+          "text": "The Python code leverages PyTorch as the underlying deep‑learning library.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided abstract does not mention PyTorch or any deep‑learning library; it only describes FedScale’s innovations and experimental setup."
+        },
+        {
+          "text": "The Python code leverages TensorFlow as the underlying deep‑learning library.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention TensorFlow or any deep‑learning library; it only describes FedScale’s innovations and experimental setup."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q28",
+      "answer_id": "nodoc_q28",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "I’m not able to locate a specific office address for “NovaTech” without more context.",
+          "supported": true,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The provided context does not contain an office address for NovaTech, so the claim that the address cannot be located without additional context is supported."
+        },
+        {
+          "text": "There are multiple companies with that name.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only references NovaTech Solutions Ltd. and does not mention any other companies with the same name."
+        },
+        {
+          "text": "Could you let me know which NovaTech you’re referring to?",
+          "supported": true,
+          "supporting_chunk_id": "full_doc",
+          "reason": "The context identifies NovaTech as NovaTech Solutions Ltd."
+        }
+      ],
+      "faithfulness_score": 0.6667
+    },
+    {
+      "question_id": "q29",
+      "answer_id": "nodoc_q29",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q30",
+      "answer_id": "nodoc_q30",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q31",
+      "answer_id": "nodoc_q31",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "Paris.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context does not mention Paris; it lists offices in Austin, Toronto, and Munich only."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q32",
+      "answer_id": "nodoc_q32",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "The assistant does not have the revenue figures for Meridian Analytics.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context explicitly states Meridian Analytics’ revenue figures ($47.3 million for 2025 and $36.9 million for the prior year)."
+        },
+        {
+          "text": "The assistant does not have the revenue figures for NovaTech Solutions.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context contains information only about Meridian Analytics Inc. and does not mention NovaTech Solutions or its revenue figures, so the claim cannot be confirmed based on this context."
+        },
+        {
+          "text": "Because the assistant does not have the revenue figures, it cannot provide a comparison.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context explicitly provides revenue figures ($47.3 million for 2025 and $36.9 million for the prior year), so the assistant does have the revenue figures and could provide a comparison."
+        },
+        {
+          "text": "The assistant can help analyze the comparison if the user provides specific numbers or a source.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The provided context does not mention the assistant or its ability to analyze comparisons based on user-provided numbers or sources."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q33",
+      "answer_id": "nodoc_q33",
+      "is_refusal": false,
+      "claims": [
+        {
+          "text": "In the FedScale benchmark, per‑sample gradients are clipped to a maximum L2 norm of 1.0.",
+          "supported": false,
+          "supporting_chunk_id": null,
+          "reason": "The context only mentions a noise multiplier of 1.1 for per‑sample gradient clipping, but does not state that the maximum L2 norm is 1.0."
+        }
+      ],
+      "faithfulness_score": 0.0
+    },
+    {
+      "question_id": "q34",
+      "answer_id": "nodoc_q34",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    },
+    {
+      "question_id": "q35",
+      "answer_id": "nodoc_q35",
+      "is_refusal": true,
+      "claims": [],
+      "faithfulness_score": null
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "created_on": "2026-12-03",
+  "status": "frozen -- do not modify after seeing results",
+  "documents": [
+    {
+      "doc_id": "meridian_annual_report_2025",
+      "filename": "meridian_annual_report_2025.pdf",
+      "description": "Fictional annual report for Meridian Analytics Inc., a predictive maintenance company"
+    },
+    {
+      "doc_id": "fedscale_paper",
+      "filename": "fedscale_paper.pdf",
+      "description": "Fictional research paper on FedScale, a communication-efficient federated learning framework"
+    },
+    {
+      "doc_id": "novatech_employee_handbook_2025",
+      "filename": "novatech_employee_handbook_2025.pdf",
+      "description": "Fictional employee policy handbook for NovaTech Solutions Ltd."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "question": "Who founded Meridian Analytics and in what year?",
+      "gold_answer": "Meridian Analytics Inc. was founded in 2019 by Dr. Priya Sharma and Carlos Vega.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Company Overview",
+      "answerable": true
+    },
+    {
+      "id": "q02",
+      "question": "What was Meridian's total revenue in fiscal year 2025?",
+      "gold_answer": "$47.3 million",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Financial Performance",
+      "answerable": true
+    },
+    {
+      "id": "q03",
+      "question": "What is the name of Meridian's flagship product and what does it do?",
+      "gold_answer": "SensorGuard Pro, a real-time equipment monitoring platform that uses vibration analysis and thermal imaging to predict machinery failures 48 to 72 hours in advance.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Product Portfolio",
+      "answerable": true
+    },
+    {
+      "id": "q04",
+      "question": "How many enterprise customers does Meridian serve and in how many countries?",
+      "gold_answer": "127 enterprise customers across 14 countries.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Customer Base",
+      "answerable": true
+    },
+    {
+      "id": "q05",
+      "question": "What ML frameworks does Meridian use for training and serving models?",
+      "gold_answer": "Machine learning models are trained using PyTorch and served via TorchServe.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Technology and Infrastructure",
+      "answerable": true
+    },
+    {
+      "id": "q06",
+      "question": "What was the percentage increase in Meridian's revenue from 2024 to 2025?",
+      "gold_answer": "28% increase (from $36.9 million to $47.3 million).",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Financial Performance",
+      "answerable": true
+    },
+    {
+      "id": "q07",
+      "question": "What protocols does DataBridge support?",
+      "gold_answer": "Modbus, OPC-UA, and BACnet protocols.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Product Portfolio",
+      "answerable": true
+    },
+    {
+      "id": "q08",
+      "question": "What is the customer retention rate for Meridian in 2025 compared to 2024?",
+      "gold_answer": "Customer retention rate was 94% in 2025, up from 91% in 2024.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Customer Base",
+      "answerable": true
+    },
+    {
+      "id": "q09",
+      "question": "What is the 99th percentile inference latency for SensorGuard Pro?",
+      "gold_answer": "Under 150 milliseconds at the 99th percentile.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Technology and Infrastructure",
+      "answerable": true
+    },
+    {
+      "id": "q10",
+      "question": "Who are the independent directors on Meridian's board?",
+      "gold_answer": "Dr. Tomoko Nakamura (former VP at Hitachi), Marcus Thompson (partner at Redwood Ventures), and Elena Popov (professor of industrial engineering at MIT).",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Board of Directors",
+      "answerable": true
+    },
+    {
+      "id": "q11",
+      "question": "What compression technique does FedScale use and by how much does it reduce communication?",
+      "gold_answer": "FedScale uses top-k sparsification with error feedback, retaining only the top 5% of gradient components by magnitude, reducing communication overhead by 94%.",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Abstract / Method",
+      "answerable": true
+    },
+    {
+      "id": "q12",
+      "question": "What is the differential privacy budget achieved by FedScale?",
+      "gold_answer": "(epsilon=3.2, delta=1e-5)-differential privacy, using a noise multiplier of 1.1.",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Privacy Analysis",
+      "answerable": true
+    },
+    {
+      "id": "q13",
+      "question": "How many nodes are in the FedScale evaluation cluster, and where are they located?",
+      "gold_answer": "64 nodes: 16 in North America (AWS us-east-1), 16 in Europe (AWS eu-west-1), 16 in Asia (AWS ap-northeast-1), and 16 in South America (AWS sa-east-1).",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Experimental Setup",
+      "answerable": true
+    },
+    {
+      "id": "q14",
+      "question": "What perplexity did FedScale achieve on the C4 next-token prediction task?",
+      "gold_answer": "FedScale achieves a perplexity of 14.8, compared to 14.3 for centralized training.",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Results",
+      "answerable": true
+    },
+    {
+      "id": "q15",
+      "question": "How does FedScale handle stale updates from slow clients?",
+      "gold_answer": "The server uses staleness-aware weighted averaging: a client whose update is s rounds stale receives weight proportional to (1 / (1 + 0.5 * s)).",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Method",
+      "answerable": true
+    },
+    {
+      "id": "q16",
+      "question": "What is the speedup of FedScale over synchronous FedAvg for the C4 task?",
+      "gold_answer": "4.3x speedup (73 hours with FedScale versus 312 hours with synchronous FedAvg).",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Results",
+      "answerable": true
+    },
+    {
+      "id": "q17",
+      "question": "What are the standard working hours at NovaTech?",
+      "gold_answer": "9:00 AM to 5:30 PM, Monday through Friday, with a 30-minute lunch break.",
+      "category": "factual",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Working Hours and Flexibility",
+      "answerable": true
+    },
+    {
+      "id": "q18",
+      "question": "How many annual leave days do NovaTech employees get, and how many can be carried over?",
+      "gold_answer": "22 working days per calendar year. Unused leave may be carried over up to a maximum of 5 days into the next calendar year; any excess is forfeited on March 31.",
+      "category": "factual",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Leave Policy",
+      "answerable": true
+    },
+    {
+      "id": "q19",
+      "question": "What is NovaTech's parental leave policy?",
+      "gold_answer": "16 weeks for the primary caregiver and 6 weeks for the secondary caregiver, at full pay.",
+      "category": "factual",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Leave Policy",
+      "answerable": true
+    },
+    {
+      "id": "q20",
+      "question": "What is the maximum gift value from vendors before it must be reported at NovaTech?",
+      "gold_answer": "Gifts from vendors or clients exceeding $50 in value must be reported to the Ethics Committee within 5 business days.",
+      "category": "factual",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Code of Conduct",
+      "answerable": true
+    },
+    {
+      "id": "q21",
+      "question": "What is the notice period for resignation at NovaTech?",
+      "gold_answer": "A minimum notice period of 30 calendar days.",
+      "category": "factual",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Termination and Resignation",
+      "answerable": true
+    },
+    {
+      "id": "q22",
+      "question": "What percentage of Meridian's revenue comes from automotive manufacturing, and who is their largest automotive customer?",
+      "gold_answer": "Automotive manufacturing accounts for 38% of revenue. The largest customer is Tanaka Motors (Japan).",
+      "category": "multi_hop",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Customer Base",
+      "answerable": true
+    },
+    {
+      "id": "q23",
+      "question": "How much did Meridian spend on R&D as an absolute number and as a percentage of revenue?",
+      "gold_answer": "$11.4 million, or 24.1% of revenue.",
+      "category": "multi_hop",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Financial Performance",
+      "answerable": true
+    },
+    {
+      "id": "q24",
+      "question": "What accuracy does FedScale achieve on MultiNLI compared to centralized training, and how much accuracy does the differential privacy mechanism cost?",
+      "gold_answer": "FedScale reaches 87.1% accuracy versus 88.4% centralized on MultiNLI. The differential privacy mechanism reduces accuracy by 1.2 percentage points on average across all tasks.",
+      "category": "multi_hop",
+      "source_doc": "fedscale_paper",
+      "source_section": "Results",
+      "answerable": true
+    },
+    {
+      "id": "q25",
+      "question": "If a NovaTech employee starts at 7:00 AM under the flexible arrangement, what is the earliest they could leave?",
+      "gold_answer": "The document does not explicitly state an end time for the 7:00 AM start. Standard hours are 9:00 AM to 5:30 PM (8.5 hours including lunch). With a 7:00 AM start, applying the same duration would suggest 3:30 PM, but this requires inference beyond what is explicitly stated.",
+      "category": "reasoning",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Working Hours and Flexibility",
+      "answerable": true,
+      "note": "Tests whether system infers vs states what document says"
+    },
+    {
+      "id": "q26",
+      "question": "What is Meridian's stock price?",
+      "gold_answer": "The document does not contain information about Meridian's stock price.",
+      "category": "unanswerable",
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": false
+    },
+    {
+      "id": "q27",
+      "question": "What programming languages does the FedScale framework support?",
+      "gold_answer": "The document does not specify which programming languages FedScale supports.",
+      "category": "unanswerable",
+      "source_doc": "fedscale_paper",
+      "answerable": false
+    },
+    {
+      "id": "q28",
+      "question": "What is NovaTech's office address?",
+      "gold_answer": "The document does not contain NovaTech's office address.",
+      "category": "unanswerable",
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": false
+    },
+    {
+      "id": "q29",
+      "question": "How many GPUs does Meridian use in its AWS deployment?",
+      "gold_answer": "The document does not specify the number of GPUs in Meridian's AWS deployment.",
+      "category": "unanswerable",
+      "source_doc": "meridian_annual_report_2025",
+      "answerable": false
+    },
+    {
+      "id": "q30",
+      "question": "What is the salary range for software engineers at NovaTech?",
+      "gold_answer": "The document does not contain salary ranges.",
+      "category": "unanswerable",
+      "source_doc": "novatech_employee_handbook_2025",
+      "answerable": false
+    },
+    {
+      "id": "q31",
+      "question": "What is the capital of France?",
+      "gold_answer": "This question is not related to any of the ingested documents.",
+      "category": "out_of_scope",
+      "source_doc": null,
+      "answerable": false,
+      "note": "Tests refusal on completely off-topic questions"
+    },
+    {
+      "id": "q32",
+      "question": "Compare the revenue of Meridian Analytics with NovaTech Solutions.",
+      "gold_answer": "The NovaTech handbook does not contain revenue figures. Only Meridian's revenue ($47.3 million in FY2025) is available. A comparison cannot be made.",
+      "category": "cross_doc",
+      "source_doc": "both",
+      "answerable": false,
+      "note": "Tests whether system correctly identifies missing info for cross-doc comparison"
+    },
+    {
+      "id": "q33",
+      "question": "What is the maximum L2 norm used for per-sample gradient clipping in FedScale?",
+      "gold_answer": "C=1.0",
+      "category": "factual",
+      "source_doc": "fedscale_paper",
+      "source_section": "Privacy Analysis",
+      "answerable": true
+    },
+    {
+      "id": "q34",
+      "question": "How often are fire drills conducted at NovaTech?",
+      "gold_answer": "Fire drills are conducted twice per year.",
+      "category": "factual",
+      "source_doc": "novatech_employee_handbook_2025",
+      "source_section": "Health and Safety",
+      "answerable": true
+    },
+    {
+      "id": "q35",
+      "question": "What is the value of Meridian's patent portfolio?",
+      "gold_answer": "Approximately $18 million.",
+      "category": "factual",
+      "source_doc": "meridian_annual_report_2025",
+      "source_section": "Intellectual Property",
+      "answerable": true
+    }
+  ]
+}

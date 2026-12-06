@@ -16,16 +16,55 @@ if _env_threshold is not None:
     DEFAULT_SCORE_THRESHOLD = float(_env_threshold)
 
 
-def _retrieve_visual(query: str, k: int = 2, doc_id: str | None = None) -> list[dict]:
+def _retrieve_visual(query: str, k: int = 3, doc_id: str | None = None) -> list[dict]:
+    """ColPali page-level retrieval.
+
+    For each visual page returned by ColPali, enrich it with the OCR/Vision
+    text that was stored for the same (doc_id, page_num) in the main
+    collection — this way the LLM gets readable text (not just a placeholder)
+    when a visual page is retrieved.
+    """
     if not COLPALI_ENABLED:
         return []
     try:
         from colpali_processor import embed_query_colpali
+        from vector_store import get_collection
         start = time.time()
         q_emb = embed_query_colpali(query)
         results = query_visual(q_emb, k=k, doc_id=doc_id)
+
+        # Enrich with OCR text from the main collection so the LLM gets real content
+        if results:
+            collection = get_collection()
+            for v in results:
+                v["retrieval_source"] = "colpali"
+                v["visual_score"] = v.get("score", 0)
+                try:
+                    where_clause = {
+                        "$and": [
+                            {"doc_id": v["doc_id"]},
+                            {"page_num": v["page_num"]},
+                        ]
+                    }
+                    matches = collection.get(
+                        where=where_clause,
+                        include=["documents", "metadatas"],
+                    )
+                    if matches and matches["ids"]:
+                        # Use longest matching chunk's text as the readable content
+                        texts = matches["documents"]
+                        longest = max(range(len(texts)), key=lambda i: len(texts[i] or ""))
+                        v["text"] = texts[longest]
+                        meta = matches["metadatas"][longest] or {}
+                        if meta.get("extraction_method"):
+                            v["extraction_method"] = meta["extraction_method"]
+                        if meta.get("image_path") and not v.get("image_path"):
+                            v["image_path"] = meta["image_path"]
+                except Exception as enrich_err:
+                    logger.debug(f"Could not enrich visual result: {enrich_err}")
+
         elapsed = int((time.time() - start) * 1000)
-        logger.info(f"Visual retrieval: {len(results)} results in {elapsed}ms")
+        logger.info(f"Visual (ColPali) retrieval: {len(results)} results in {elapsed}ms")
         return results
     except Exception as e:
         logger.warning(f"Visual retrieval failed: {e}")
@@ -89,24 +128,62 @@ def retrieve_hybrid(query: str, k: int = DEFAULT_K, doc_id: str | None = None,
     for chunk in reranked:
         chunk["score"] = chunk["rerank_score"]
 
-    visual_results = _retrieve_visual(query, k=2, doc_id=doc_id)
+    # ─── Visual (ColPali) fusion ───
+    # Strategy:
+    #   1. If a ColPali page matches a (doc_id, page_num) already in `reranked`,
+    #      add its visual_score to that chunk so it gets ranked higher.
+    #   2. If a ColPali page matches a page NOT in reranked, add the enriched
+    #      visual chunk (with OCR text) to the result set.
+    #   3. Re-sort by combined score and return top (k + up to 2 visual-only).
+    visual_start = time.time()
+    visual_results = _retrieve_visual(query, k=3, doc_id=doc_id)
+    timings["visual_retrieval_ms"] = int((time.time() - visual_start) * 1000)
+
     if visual_results:
-        existing_ids = {c["chunk_id"] for c in reranked}
+        # Build a map of (doc_id, page_num) → chunk for quick lookup
+        page_index = {}
+        for c in reranked:
+            key = (c.get("doc_id"), c.get("page_num"))
+            page_index.setdefault(key, []).append(c)
+
+        # ColPali scores are cosine similarity (0..1); rerank scores are logits.
+        # Use a modest multiplicative boost so visual signal matters but doesn't dominate.
+        VISUAL_BOOST = 0.5
+
+        new_visual_chunks = []
         for vc in visual_results:
-            if vc["chunk_id"] not in existing_ids and len(reranked) < k + 2:
-                reranked.append(vc)
+            key = (vc.get("doc_id"), vc.get("page_num"))
+            v_score = float(vc.get("visual_score", 0))
+            if key in page_index:
+                # Boost existing text chunks on the same page
+                for existing in page_index[key]:
+                    existing["visual_score"] = v_score
+                    existing["retrieval_source"] = "text+visual"
+                    existing["score"] = existing.get("score", 0) + VISUAL_BOOST * v_score
+            else:
+                # Page not found via text retrieval — add visual chunk as fallback
+                if vc["chunk_id"] not in {c["chunk_id"] for c in reranked}:
+                    # For comparability with rerank logits, use visual score directly
+                    vc["score"] = v_score
+                    new_visual_chunks.append(vc)
+
+        # Add up to 2 visual-only chunks and re-sort
+        reranked.extend(new_visual_chunks[:2])
+        reranked.sort(key=lambda c: c.get("score", 0), reverse=True)
+        reranked = reranked[:k + 2]  # cap at k + 2
 
     timings["counts"] = {
         "retrieved": rerank_counts["scored"],
         "passed_threshold": rerank_counts["passed_threshold"],
         "sent_to_model": len(reranked),
+        "visual_merged": len(visual_results),
     }
     timings["decisions"] = decisions
 
     logger.info(
         f"Hybrid retrieval for '{query[:50]}...': "
         f"{len(dense_results)} dense, {len(bm25_results)} BM25, "
-        f"{len(candidates)} merged, {len(reranked)} after rerank"
+        f"{len(visual_results)} visual, {len(reranked)} final"
     )
     return reranked, timings
 

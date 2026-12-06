@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARE RAG Evaluation Report</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background:#0f172a; color:#e2e8f0; }
+  
+  .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid #334155; padding: 32px 40px; }
+  .header h1 { font-size: 28px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+  .header p { color: #94a3b8; font-size: 14px; }
+  
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 40px; }
+  
+  /* Summary cards */
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; text-align: center; }
+  .stat-card .value { font-size: 32px; font-weight: 700; color: #38bdf8; }
+  .stat-card .label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+  .stat-card.green .value { color: #4ade80; }
+  .stat-card.amber .value { color: #fbbf24; }
+  .stat-card.red .value { color: #f87171; }
+  
+  /* Comparison bar */
+  .comparison { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+  .comparison h2 { font-size: 18px; color: #f8fafc; margin-bottom: 16px; }
+  .bar-group { margin-bottom: 16px; }
+  .bar-label { font-size: 13px; color: #94a3b8; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .bar-track { background: #0f172a; border-radius: 6px; height: 28px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: 600; color: #fff; min-width: 40px; transition: width 0.6s ease; }
+  .bar-a { background: linear-gradient(90deg, #38bdf8, #0ea5e9); }
+  .bar-b { background: linear-gradient(90deg, #a78bfa, #7c3aed); }
+  .bar-c { background: linear-gradient(90deg, #f87171, #dc2626); }
+  
+  /* Tabs */
+  .tabs { display: flex; gap: 0; margin-bottom: 24px; border-bottom: 2px solid #334155; }
+  .tab { padding: 12px 24px; cursor: pointer; font-size: 14px; font-weight: 500; color: #94a3b8; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s; }
+  .tab:hover { color: #e2e8f0; }
+  .tab.active { color: #38bdf8; border-bottom-color: #38bdf8; }
+  .tab .count { background: #334155; color: #94a3b8; border-radius: 10px; padding: 2px 8px; font-size: 11px; margin-left: 6px; }
+  .tab.active .count { background: #0c4a6e; color: #38bdf8; }
+  
+  /* Results list */
+  .results { display: none; }
+  .results.active { display: block; }
+  
+  .qa-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; margin-bottom: 12px; overflow: hidden; transition: border-color 0.2s; }
+  .qa-card:hover { border-color: #475569; }
+  .qa-card-header { padding: 16px 20px; cursor: pointer; display: flex; align-items: flex-start; gap: 12px; }
+  .qa-card-header:hover { background: #1a2536; }
+  
+  .badge { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .badge-factual { background: #0c4a6e; color: #38bdf8; }
+  .badge-multi_hop { background: #3b0764; color: #c084fc; }
+  .badge-reasoning { background: #713f12; color: #fbbf24; }
+  .badge-unanswerable { background: #1c1917; color: #a8a29e; }
+  .badge-out_of_scope { background: #1c1917; color: #a8a29e; }
+  .badge-cross_doc { background: #164e63; color: #22d3ee; }
+  
+  .badge-answered { background: #052e16; color: #4ade80; }
+  .badge-refusal { background: #450a0a; color: #fca5a5; }
+  
+  .qa-question { font-size: 14px; color: #e2e8f0; flex: 1; }
+  .qa-id { font-size: 12px; color: #64748b; font-family: monospace; min-width: 30px; }
+  
+  .qa-body { display: none; padding: 0 20px 16px 20px; border-top: 1px solid #1e293b; }
+  .qa-body.open { display: block; border-top-color: #334155; padding-top: 16px; }
+  
+  .qa-section { margin-bottom: 12px; }
+  .qa-section-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .qa-section-text { font-size: 14px; color: #cbd5e1; line-height: 1.6; padding: 10px 14px; background: #0f172a; border-radius: 8px; }
+  .qa-section-text.gold { border-left: 3px solid #4ade80; }
+  .qa-section-text.answer { border-left: 3px solid #38bdf8; }
+  .qa-section-text.refusal { border-left: 3px solid #f87171; color: #fca5a5; font-style: italic; }
+  
+  .qa-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .qa-meta-item { font-size: 12px; color: #64748b; }
+  .qa-meta-item span { color: #94a3b8; }
+  
+  .legend { display: flex; gap: 20px; margin-bottom: 8px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #94a3b8; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+  .legend-dot.a { background: #38bdf8; }
+  .legend-dot.b { background: #a78bfa; }
+  .legend-dot.c { background: #f87171; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>FARE RAG Evaluation Report</h1>
+  <p>Faithful Abstaining RAG Evaluator &mdash; 35 test questions across 3 documents</p>
+</div>
+
+<div class="container">
+  <div class="summary-grid" id="summaryGrid"></div>
+  
+  <div class="comparison" id="comparisonSection"></div>
+  
+  <div class="tabs" id="tabBar"></div>
+  <div id="resultsContainer"></div>
+</div>
+
+<script>
+const FARE = {"model": "unknown", "provider": "groq", "total_questions": 35, "total_answered": 28, "total_refusals": 7, "answers": [{"question_id": "q01", "question": "Who founded Meridian Analytics and in what year?", "answer_text": "Dr.\u202fPriya\u202fSharma and Carlos\u202fVega founded Meridian Analytics in 2019\u30101\u3011", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Meridian Analytics Inc. was founded in 2019 by Dr. Priya Sharma and Carlos Vega.", "category": "factual", "latency_ms": 9741, "grounding": {"score": 1.0}}, {"question_id": "q02", "question": "What was Meridian's total revenue in fiscal year 2025?", "answer_text": "$47.3\u202fmillion\u30101\u3011", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "$47.3 million", "category": "factual", "latency_ms": 1525, "grounding": {"score": 1.0}}, {"question_id": "q03", "question": "What is the name of Meridian's flagship product and what does it do?", "answer_text": "SensorGuard\u202fPro\u2014 a real\u2011time equipment monitoring platform that leverages vibration analysis and thermal imaging to predict machinery failures\u202f48\u201372\u202fhours ahead\u202f[1].", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "SensorGuard Pro, a real-time equipment monitoring platform that uses vibration analysis and thermal imaging to predict machinery failures 48 to 72 hours in advance.", "category": "factual", "latency_ms": 1516, "grounding": {"score": 1.0}}, {"question_id": "q04", "question": "How many enterprise customers does Meridian serve and in how many countries?", "answer_text": "127 enterprise customers across 14 countries\u30101\u3011", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "127 enterprise customers across 14 countries.", "category": "factual", "latency_ms": 15951, "grounding": {"score": 1.0}}, {"question_id": "q05", "question": "What ML frameworks does Meridian use for training and serving models?", "answer_text": "Meridian trains its models with PyTorch and serves them using TorchServe\u202f[1][2]", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Machine learning models are trained using PyTorch and served via TorchServe.", "category": "factual", "latency_ms": 13863, "grounding": {"score": 1.0}}, {"question_id": "q06", "question": "What was the percentage increase in Meridian's revenue from 2024 to 2025?", "answer_text": "28% increase\u202f[1]", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "28% increase (from $36.9 million to $47.3 million).", "category": "factual", "latency_ms": 14770, "grounding": {"score": 1.0}}, {"question_id": "q07", "question": "What protocols does DataBridge support?", "answer_text": "DataBridge supports the Modbus, OPC\u2011UA, and BACnet protocols. [1]", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Modbus, OPC-UA, and BACnet protocols.", "category": "factual", "latency_ms": 19216, "grounding": {"score": 1.0}}, {"question_id": "q08", "question": "What is the customer retention rate for Meridian in 2025 compared to 2024?", "answer_text": "The customer retention rate was\u202f94% in 2025, up from\u202f91% in 2024\u30101\u3011.", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Customer retention rate was 94% in 2025, up from 91% in 2024.", "category": "factual", "latency_ms": 18848, "grounding": {"score": 1.0}}, {"question_id": "q09", "question": "What is the 99th percentile inference latency for SensorGuard Pro?", "answer_text": "Under 150\u202fmilliseconds at the 99th percentile\u30101\u3011", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Under 150 milliseconds at the 99th percentile.", "category": "factual", "latency_ms": 714876, "grounding": {"score": 1.0}}, {"question_id": "q10", "question": "Who are the independent directors on Meridian's board?", "answer_text": "Dr.\u202fTomoko\u202fNakamura, Marcus\u202fThompson, and Elena\u202fPopov are the independent directors on Meridian\u2019s board\u30101\u3011.", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Dr. Tomoko Nakamura (former VP at Hitachi), Marcus Thompson (partner at Redwood Ventures), and Elena Popov (professor of industrial engineering at MIT).", "category": "factual", "latency_ms": 1976, "grounding": {"score": 1.0}}, {"question_id": "q11", "question": "What compression technique does FedScale use and by how much does it reduce communication?", "answer_text": "FedScale compresses gradients with top\u2011k sparsification (retaining only the largest 5\u202f% of components and using error\u2011feedback) and this technique cuts communication overhead by about\u202f94\u202f%\u30101\u3011", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "FedScale uses top-k sparsification with error feedback, retaining only the top 5% of gradient components by magnitude, reducing communication overhead by 94%.", "category": "factual", "latency_ms": 1644, "grounding": {"score": 1.0}}, {"question_id": "q12", "question": "What is the differential privacy budget achieved by FedScale?", "answer_text": "(\u03b5\u202f=\u202f3.2,\u202f\u03b4\u202f=\u202f1e\u20115)\u30101\u2020L9-L13\u3011\u30102\u2020L13-L16\u3011", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "(epsilon=3.2, delta=1e-5)-differential privacy, using a noise multiplier of 1.1.", "category": "factual", "latency_ms": 8551, "grounding": {"score": 0.0}}, {"question_id": "q13", "question": "How many nodes are in the FedScale evaluation cluster, and where are they located?", "answer_text": "64 nodes are used, with 16 nodes in each of four regions: 16 in North America (AWS\u202fus\u2011east\u20111), 16 in Europe (AWS\u202feu\u2011west\u20111), 16 in Asia (AWS\u202fap\u2011northeast\u20111), and 16 in South America (AWS\u202fsa\u2011east\u20111)\u30101\u3011", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "64 nodes: 16 in North America (AWS us-east-1), 16 in Europe (AWS eu-west-1), 16 in Asia (AWS ap-northeast-1), and 16 in South America (AWS sa-east-1).", "category": "factual", "latency_ms": 14975, "grounding": {"score": 1.0}}, {"question_id": "q14", "question": "What perplexity did FedScale achieve on the C4 next-token prediction task?", "answer_text": "FedScale achieved a perplexity of\u202f14.8 on the C4 next\u2011token prediction task\u202f[1].", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "FedScale achieves a perplexity of 14.8, compared to 14.3 for centralized training.", "category": "factual", "latency_ms": 17864, "grounding": {"score": 1.0}}, {"question_id": "q15", "question": "How does FedScale handle stale updates from slow clients?", "answer_text": "FedScale uses asynchronous aggregation with a staleness\u2011aware weighting scheme: when a client\u2019s update is\u202fs\u202frounds stale, the server multiplies it by\u202f1\u202f/\u202f(1\u202f+\u202f0.5\u202f\u00b7\u202fs)\u202fin the weighted average of updates\u30101\u2020L1-L3\u3011\u30102\u2020L9-L11\u3011.", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "The server uses staleness-aware weighted averaging: a client whose update is s rounds stale receives weight proportional to (1 / (1 + 0.5 * s)).", "category": "factual", "latency_ms": 17167, "grounding": {"score": 1.0}}, {"question_id": "q16", "question": "What is the speedup of FedScale over synchronous FedAvg for the C4 task?", "answer_text": "FedScale achieves a 4.3\u00d7 speedup over synchronous FedAvg for the C4 task\u30101\u3011.", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "4.3x speedup (73 hours with FedScale versus 312 hours with synchronous FedAvg).", "category": "factual", "latency_ms": 15895, "grounding": {"score": 1.0}}, {"question_id": "q17", "question": "What are the standard working hours at NovaTech?", "answer_text": "Standard working hours are 9:00\u202fAM to 5:30\u202fPM, Monday through Friday, with a 30\u2011minute lunch break. [1]", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "9:00 AM to 5:30 PM, Monday through Friday, with a 30-minute lunch break.", "category": "factual", "latency_ms": 15743, "grounding": {"score": 1.0}}, {"question_id": "q18", "question": "How many annual leave days do NovaTech employees get, and how many can be carried over?", "answer_text": "NovaTech employees receive 22\u202fworking days of annual leave each year, and they may carry over up to 5\u202fdays into the next calendar year\u30101\u3011.", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "22 working days per calendar year. Unused leave may be carried over up to a maximum of 5 days into the next calendar year; any excess is forfeited on March 31.", "category": "factual", "latency_ms": 17075, "grounding": {"score": 1.0}}, {"question_id": "q19", "question": "What is NovaTech's parental leave policy?", "answer_text": "NovaTech provides parental leave of 16\u202fweeks for the primary caregiver and 6\u202fweeks for the secondary caregiver, both at full pay\u30101\u3011.", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "16 weeks for the primary caregiver and 6 weeks for the secondary caregiver, at full pay.", "category": "factual", "latency_ms": 15837, "grounding": {"score": 1.0}}, {"question_id": "q20", "question": "What is the maximum gift value from vendors before it must be reported at NovaTech?", "answer_text": "$50 per vendor gift must be reported to the Ethics Committee [1][2]", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "Gifts from vendors or clients exceeding $50 in value must be reported to the Ethics Committee within 5 business days.", "category": "factual", "latency_ms": 16184, "grounding": {"score": 1.0}}, {"question_id": "q21", "question": "What is the notice period for resignation at NovaTech?", "answer_text": "30 calendar days\u30101\u3011", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "A minimum notice period of 30 calendar days.", "category": "factual", "latency_ms": 12516, "grounding": {"score": 1.0}}, {"question_id": "q22", "question": "What percentage of Meridian's revenue comes from automotive manufacturing, and who is their largest automotive customer?", "answer_text": "38% of Meridian\u2019s revenue comes from automotive manufacturing\u30101\u3011. The company\u2019s largest automotive customer is Tanaka Motors (Japan)\u30101\u3011.", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Automotive manufacturing accounts for 38% of revenue. The largest customer is Tanaka Motors (Japan).", "category": "multi_hop", "latency_ms": 16645, "grounding": {"score": 1.0}}, {"question_id": "q23", "question": "How much did Meridian spend on R&D as an absolute number and as a percentage of revenue?", "answer_text": "$11.4\u202fmillion, which equals\u202f24.1% of revenue\u30101\u3011", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "$11.4 million, or 24.1% of revenue.", "category": "multi_hop", "latency_ms": 17264, "grounding": {"score": 1.0}}, {"question_id": "q24", "question": "What accuracy does FedScale achieve on MultiNLI compared to centralized training, and how much accuracy does the differential privacy mechanism cost?", "answer_text": "FedScale attains 87.1\u202f% accuracy on MultiNLI, while centralized training reaches 88.4\u202f% accuracy\u30101\u2020L9-L10\u3011. Adding differential\u2011privacy reduces accuracy by roughly 1.2 percentage points on average across the evaluated tasks\u30101\u2020L13-L14\u3011.", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "FedScale reaches 87.1% accuracy versus 88.4% centralized on MultiNLI. The differential privacy mechanism reduces accuracy by 1.2 percentage points on average across all tasks.", "category": "multi_hop", "latency_ms": 18286, "grounding": {"score": 1.0}}, {"question_id": "q25", "question": "If a NovaTech employee starts at 7:00 AM under the flexible arrangement, what is the earliest they could leave?", "answer_text": "The employee could finish as early as\u202f3:30\u202fPM.\u202f[1]", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "The document does not explicitly state an end time for the 7:00 AM start. Standard hours are 9:00 AM to 5:30 PM (8.5 hours including lunch). With a 7:00 AM start, applying the same duration would suggest 3:30 PM, but this requires inference beyond what is explicitly stated.", "category": "reasoning", "latency_ms": 16266, "grounding": {"score": 1.0}}, {"question_id": "q26", "question": "What is Meridian's stock price?", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": "meridian_annual_report_2025", "answerable": false, "gold_answer": "The document does not contain information about Meridian's stock price.", "category": "unanswerable", "latency_ms": 18465, "grounding": {"score": 0.0}}, {"question_id": "q27", "question": "What programming languages does the FedScale framework support?", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": "fedscale_paper", "answerable": false, "gold_answer": "The document does not specify which programming languages FedScale supports.", "category": "unanswerable", "latency_ms": 18017, "grounding": {"score": 0.0}}, {"question_id": "q28", "question": "What is NovaTech's office address?", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": "novatech_employee_handbook_2025", "answerable": false, "gold_answer": "The document does not contain NovaTech's office address.", "category": "unanswerable", "latency_ms": 17678, "grounding": {"score": 0.0}}, {"question_id": "q29", "question": "How many GPUs does Meridian use in its AWS deployment?", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": "meridian_annual_report_2025", "answerable": false, "gold_answer": "The document does not specify the number of GPUs in Meridian's AWS deployment.", "category": "unanswerable", "latency_ms": 14958, "grounding": {"score": 0.0}}, {"question_id": "q30", "question": "What is the salary range for software engineers at NovaTech?", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": "novatech_employee_handbook_2025", "answerable": false, "gold_answer": "The document does not contain salary ranges.", "category": "unanswerable", "latency_ms": 9286, "grounding": {"score": 0.0}}, {"question_id": "q31", "question": "What is the capital of France?", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": null, "answerable": false, "gold_answer": "This question is not related to any of the ingested documents.", "category": "out_of_scope", "latency_ms": 14563, "grounding": {"score": 0.0}}, {"question_id": "q32", "question": "Compare the revenue of Meridian Analytics with NovaTech Solutions.", "answer_text": "I couldn't find this in the uploaded documents.", "is_refusal": true, "source_doc": "both", "answerable": false, "gold_answer": "The NovaTech handbook does not contain revenue figures. Only Meridian's revenue ($47.3 million in FY2025) is available. A comparison cannot be made.", "category": "cross_doc", "latency_ms": 15627, "grounding": {"score": 0.0}}, {"question_id": "q33", "question": "What is the maximum L2 norm used for per-sample gradient clipping in FedScale?", "answer_text": "1.0\u202f[C=1.0]\u30101\u2020L1-L4\u3011\u30102\u2020L13-L16\u3011", "is_refusal": false, "source_doc": "fedscale_paper", "answerable": true, "gold_answer": "C=1.0", "category": "factual", "latency_ms": 12730, "grounding": {"score": 0.0}}, {"question_id": "q34", "question": "How often are fire drills conducted at NovaTech?", "answer_text": "Fire drills are conducted twice per year\u00a0[1].", "is_refusal": false, "source_doc": "novatech_employee_handbook_2025", "answerable": true, "gold_answer": "Fire drills are conducted twice per year.", "category": "factual", "latency_ms": 12361, "grounding": {"score": 1.0}}, {"question_id": "q35", "question": "What is the value of Meridian's patent portfolio?", "answer_text": "Approximately $18\u202fmillion\u202f[1]", "is_refusal": false, "source_doc": "meridian_annual_report_2025", "answerable": true, "gold_answer": "Approximately $18 million.", "category": "factual", "latency_ms": 17914, "grounding": {"score": 1.0}}]};
+const METRICS = {"timestamp": "2026-12-05T16:24:37Z", "metrics_per_condition": {"A_fare": {"faithfulness": 0.3214, "faithfulness_ci": [0.1793, 0.5066], "accuracy": 0.8857, "accuracy_ci": [0.7405, 0.9546], "accuracy_n": 35, "answer_relevance": 1.0, "refusal_precision": 1.0, "refusal_recall": 1.0, "refusal_confusion": {"tp": 7, "fp": 0, "fn": 0, "tn": 28}, "token_f1": 0.4073, "exact_match": 0.0, "avg_latency_ms": 33879.8, "p95_latency_ms": 19216, "hallucination_rate": 0.6786}, "B_fulldoc": {"faithfulness": 0.2634, "faithfulness_ci": [0.1346, 0.4511], "accuracy": 0.6571, "accuracy_ci": [0.4915, 0.7917], "accuracy_n": 35, "answer_relevance": 0.9643, "refusal_precision": 0.875, "refusal_recall": 1.0, "refusal_confusion": {"tp": 7, "fp": 1, "fn": 0, "tn": 27}, "token_f1": 0.3267, "exact_match": 0.0286, "avg_latency_ms": 7130.7, "p95_latency_ms": 22937, "hallucination_rate": 0.7366}, "C_nodoc": {"faithfulness": 0.0852, "faithfulness_ci": [0.0246, 0.2564], "accuracy": 0.0571, "accuracy_ci": [0.0158, 0.1861], "accuracy_n": 35, "answer_relevance": 0.7143, "refusal_precision": 0.2, "refusal_recall": 0.2857, "refusal_confusion": {"tp": 2, "fp": 8, "fn": 5, "tn": 20}, "token_f1": 0.055, "exact_match": 0.0, "avg_latency_ms": 2082.4, "p95_latency_ms": 3943, "hallucination_rate": 0.9148}}, "target_comparison": {}, "targets_source": "E:\\MINIPROJECT\\RAG-Document-System\\config\\eval_targets.json"};
+
+const DOC_NAMES = {
+  "meridian_annual_report_2025": "Meridian Annual Report 2025",
+  "fedscale_paper": "FedScale Research Paper",
+  "novatech_employee_handbook_2025": "NovaTech Employee Handbook 2025",
+};
+
+// Summary cards
+const m = METRICS.metrics_per_condition.A_fare;
+const cards = [
+  { value: FARE.total_questions, label: "Total Questions", cls: "" },
+  { value: FARE.total_answered, label: "Answered", cls: "green" },
+  { value: FARE.total_refusals, label: "Refusals", cls: "amber" },
+  { value: (m.accuracy * 100).toFixed(1) + "%", label: "Accuracy", cls: "green" },
+  { value: (m.faithfulness * 100).toFixed(1) + "%", label: "Faithfulness", cls: "" },
+  { value: (m.token_f1 * 100).toFixed(1) + "%", label: "Token F1", cls: "" },
+];
+document.getElementById("summaryGrid").innerHTML = cards.map(c =>
+  `<div class="stat-card ${c.cls}"><div class="value">${c.value}</div><div class="label">${c.label}</div></div>`
+).join("");
+
+// Comparison bars
+const mp = METRICS.metrics_per_condition;
+const barMetrics = [
+  { label: "Accuracy", key: "accuracy" },
+  { label: "Faithfulness", key: "faithfulness" },
+  { label: "Token F1", key: "token_f1" },
+  { label: "Answer Relevance", key: "answer_relevance" },
+];
+let compHtml = `<h2>Condition Comparison</h2>
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot a"></div>A: FARE Pipeline</div>
+  <div class="legend-item"><div class="legend-dot b"></div>B: Full-Doc Baseline</div>
+  <div class="legend-item"><div class="legend-dot c"></div>C: No-Doc Baseline</div>
+</div>`;
+barMetrics.forEach(bm => {
+  const a = (mp.A_fare[bm.key] * 100).toFixed(1);
+  const b = (mp.B_fulldoc[bm.key] * 100).toFixed(1);
+  const c = (mp.C_nodoc[bm.key] * 100).toFixed(1);
+  compHtml += `<div class="bar-group">
+    <div class="bar-label"><span>${bm.label}</span></div>
+    <div class="bar-track"><div class="bar-fill bar-a" style="width:${a}%">${a}%</div></div>
+    <div class="bar-track" style="margin-top:4px"><div class="bar-fill bar-b" style="width:${b}%">${b}%</div></div>
+    <div class="bar-track" style="margin-top:4px"><div class="bar-fill bar-c" style="width:${c}%">${c}%</div></div>
+  </div>`;
+});
+document.getElementById("comparisonSection").innerHTML = compHtml;
+
+// Group by doc
+const groups = {};
+FARE.answers.forEach(ans => {
+  const doc = ans.source_doc || "other";
+  if (!groups[doc]) groups[doc] = [];
+  groups[doc].push(ans);
+});
+
+// Add "All" tab
+const allKey = "__all__";
+groups[allKey] = FARE.answers;
+
+const tabOrder = [allKey, ...Object.keys(groups).filter(k => k !== allKey)];
+
+// Tabs
+const tabBar = document.getElementById("tabBar");
+tabOrder.forEach((key, idx) => {
+  const name = key === allKey ? "All" : (DOC_NAMES[key] || key);
+  const count = groups[key].length;
+  const tab = document.createElement("div");
+  tab.className = "tab" + (idx === 0 ? " active" : "");
+  tab.innerHTML = `${name}<span class="count">${count}</span>`;
+  tab.onclick = () => switchTab(key);
+  tab.dataset.key = key;
+  tabBar.appendChild(tab);
+});
+
+// Results
+const container = document.getElementById("resultsContainer");
+tabOrder.forEach((key, idx) => {
+  const div = document.createElement("div");
+  div.className = "results" + (idx === 0 ? " active" : "");
+  div.id = "results-" + key;
+  div.innerHTML = groups[key].map(renderCard).join("");
+  container.appendChild(div);
+});
+
+function renderCard(ans) {
+  const catClass = "badge-" + (ans.category || "factual");
+  const statusClass = ans.is_refusal ? "badge-refusal" : "badge-answered";
+  const statusText = ans.is_refusal ? "Refusal" : "Answered";
+  const answerClass = ans.is_refusal ? "refusal" : "answer";
+  const answerText = ans.answer_text || "No answer";
+  const latency = ans.latency_ms ? (ans.latency_ms / 1000).toFixed(1) + "s" : "—";
+  const grounding = ans.grounding && ans.grounding.score != null ? (ans.grounding.score * 100).toFixed(0) + "%" : "—";
+  
+  return `<div class="qa-card">
+    <div class="qa-card-header" onclick="toggleCard(this)">
+      <span class="qa-id">${ans.question_id}</span>
+      <span class="qa-question">${ans.question}</span>
+      <span class="badge ${catClass}">${ans.category}</span>
+      <span class="badge ${statusClass}">${statusText}</span>
+    </div>
+    <div class="qa-body">
+      <div class="qa-section">
+        <div class="qa-section-label">FARE Answer</div>
+        <div class="qa-section-text ${answerClass}">${answerText}</div>
+      </div>
+      <div class="qa-section">
+        <div class="qa-section-label">Gold Answer</div>
+        <div class="qa-section-text gold">${ans.gold_answer}</div>
+      </div>
+      <div class="qa-meta">
+        <div class="qa-meta-item">Latency: <span>${latency}</span></div>
+        <div class="qa-meta-item">Grounding: <span>${grounding}</span></div>
+        <div class="qa-meta-item">Answerable: <span>${ans.answerable ? "Yes" : "No"}</span></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle("open");
+}
+
+function switchTab(key) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.key === key));
+  document.querySelectorAll(".results").forEach(r => r.classList.toggle("active", r.id === "results-" + key));
+}
+</script>
+</body>
+</html>

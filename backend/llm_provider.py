@@ -12,10 +12,13 @@ CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-sonnet-4-20250514")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")
 OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "google/gemini-3.8-flash")
 OPENROUTER_REASONING_EFFORT = os.getenv("OPENROUTER_REASONING_EFFORT", "")  # "", "low", "medium", "high"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 
 _gemini_client = None
 _claude_client = None
 _openrouter_client = None
+_groq_client = None
 
 SYSTEM_PROMPT = """You are a document Q&A assistant.
 
@@ -41,6 +44,7 @@ COST_PER_1M_TOKENS = {
     "google/gemini-2.5-flash-preview": {"input": 0.15, "output": 0.60},
     "google/gemini-2.0-flash-001": {"input": 0.10, "output": 0.40},
     "meta-llama/llama-4-scout": {"input": 0.15, "output": 0.60},
+    "openai/gpt-oss-120b": {"input": 0.00, "output": 0.00},
 }
 
 _tokenizer = None
@@ -128,8 +132,10 @@ def query_llm(context: str, query: str) -> dict:
         return query_with_claude(context, query)
     elif provider == "openrouter":
         return query_with_openrouter(context, query)
+    elif provider == "groq":
+        return query_with_groq(context, query)
     else:
-        raise ValueError(f"Unknown LLM provider: {provider}. Set LLM_PROVIDER to 'gemini', 'claude', or 'openrouter'.")
+        raise ValueError(f"Unknown LLM provider: {provider}. Set LLM_PROVIDER to 'gemini', 'claude', 'openrouter', or 'groq'.")
 
 
 def query_with_gemini(context: str, query: str) -> dict:
@@ -316,13 +322,67 @@ def query_with_openrouter(context: str, query: str) -> dict:
         raise
 
 
+def query_with_groq(context: str, query: str) -> dict:
+    """Call Groq API (OpenAI-compatible) and return answer with token counts."""
+    global _groq_client
+
+    from openai import OpenAI
+
+    if not GROQ_API_KEY:
+        raise ValueError("GROQ_API_KEY not set in environment")
+
+    if _groq_client is None:
+        _groq_client = OpenAI(
+            base_url="https://api.groq.com/openai/v1",
+            api_key=GROQ_API_KEY,
+        )
+        logger.info(f"Groq client initialized: {GROQ_MODEL}")
+
+    user_message = format_user_message(context, query)
+
+    start = time.time()
+    try:
+        response = _groq_client.chat.completions.create(
+            model=GROQ_MODEL,
+            max_tokens=1024,
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": user_message},
+            ],
+        )
+        elapsed_ms = int((time.time() - start) * 1000)
+
+        answer = response.choices[0].message.content
+        input_tokens = getattr(response.usage, "prompt_tokens", 0) or 0
+        output_tokens = getattr(response.usage, "completion_tokens", 0) or 0
+
+        logger.info(
+            f"Groq response: {input_tokens} in, {output_tokens} out, {elapsed_ms}ms"
+        )
+
+        return {
+            "answer": answer,
+            "provider": "groq",
+            "model": GROQ_MODEL,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "generation_time_ms": elapsed_ms,
+            "estimated_cost_usd": _estimate_cost(GROQ_MODEL, input_tokens, output_tokens),
+        }
+
+    except Exception as e:
+        elapsed_ms = int((time.time() - start) * 1000)
+        logger.error(f"Groq API error after {elapsed_ms}ms: {e}", exc_info=True)
+        raise
+
+
 def generate_answer(query: str, chunks: list[dict]) -> dict:
     """High-level function: format context from chunks, call LLM, return result."""
     if not chunks:
         return {
             "answer": "I couldn't find this in the uploaded documents.",
             "provider": get_llm_provider(),
-            "model": GEMINI_MODEL if get_llm_provider() == "gemini" else CLAUDE_MODEL,
+            "model": {"gemini": GEMINI_MODEL, "claude": CLAUDE_MODEL, "openrouter": OPENROUTER_MODEL, "groq": GROQ_MODEL}.get(get_llm_provider(), "unknown"),
             "input_tokens": 0,
             "output_tokens": 0,
             "generation_time_ms": 0,
@@ -393,6 +453,22 @@ def call_llm_raw(system_prompt: str, user_message: str,
         output_tokens = response.usage.output_tokens
         model = CLAUDE_MODEL
 
+    elif provider == "groq":
+        client = _ensure_groq_client()
+        response = client.chat.completions.create(
+            model=GROQ_MODEL,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_message},
+            ],
+        )
+        text = response.choices[0].message.content
+        input_tokens = getattr(response.usage, "prompt_tokens", 0) or 0
+        output_tokens = getattr(response.usage, "completion_tokens", 0) or 0
+        model = GROQ_MODEL
+
     else:
         raise ValueError(f"Unknown LLM provider: {provider}")
 
@@ -444,6 +520,17 @@ def _ensure_openrouter_client():
         _openrouter_client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=OPENROUTER_API_KEY)
         logger.info(f"OpenRouter client initialized: {OPENROUTER_MODEL}")
     return _openrouter_client
+
+
+def _ensure_groq_client():
+    global _groq_client
+    from openai import OpenAI
+    if not GROQ_API_KEY:
+        raise ValueError("GROQ_API_KEY not set in environment")
+    if _groq_client is None:
+        _groq_client = OpenAI(base_url="https://api.groq.com/openai/v1", api_key=GROQ_API_KEY)
+        logger.info(f"Groq client initialized: {GROQ_MODEL}")
+    return _groq_client
 
 
 VISION_TRANSCRIBE_PROMPT = """You are a document OCR assistant. Extract ALL text content from this page image.
@@ -647,6 +734,52 @@ def stream_with_openrouter(context: str, query: str, history: list[dict] | None 
     }
 
 
+def stream_with_groq(context: str, query: str, history: list[dict] | None = None):
+    """Yield text chunks from Groq streaming API (OpenAI-compatible), then a usage sentinel dict."""
+    client = _ensure_groq_client()
+    user_message = format_user_message(context, query, history)
+
+    response = client.chat.completions.create(
+        model=GROQ_MODEL,
+        max_tokens=1024,
+        temperature=0,
+        stream=True,
+        stream_options={"include_usage": True},
+        messages=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": user_message},
+        ],
+    )
+
+    input_tokens = 0
+    output_tokens = 0
+    full_content = []
+    for chunk in response:
+        if chunk.usage:
+            input_tokens = getattr(chunk.usage, "prompt_tokens", 0) or 0
+            output_tokens = getattr(chunk.usage, "completion_tokens", 0) or 0
+        if chunk.choices:
+            delta = chunk.choices[0].delta
+            if delta and delta.content:
+                full_content.append(delta.content)
+                yield delta.content
+
+    estimated = False
+    if input_tokens == 0:
+        input_tokens = _estimate_input_tokens(SYSTEM_PROMPT, user_message)
+        estimated = True
+    if output_tokens == 0 and full_content:
+        output_tokens = _estimate_output_tokens("".join(full_content))
+        estimated = True
+
+    yield {
+        "__usage__": True,
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "estimated": estimated,
+    }
+
+
 def stream_llm(context: str, query: str, history: list[dict] | None = None):
     """Route to the appropriate streaming LLM provider. Yields text chunks."""
     provider = get_llm_provider()
@@ -656,6 +789,8 @@ def stream_llm(context: str, query: str, history: list[dict] | None = None):
         yield from stream_with_claude(context, query, history)
     elif provider == "openrouter":
         yield from stream_with_openrouter(context, query, history)
+    elif provider == "groq":
+        yield from stream_with_groq(context, query, history)
     else:
         raise ValueError(f"Unknown LLM provider: {provider}")
 
@@ -669,6 +804,8 @@ def get_model_name() -> str:
         return CLAUDE_MODEL
     elif provider == "openrouter":
         return OPENROUTER_MODEL
+    elif provider == "groq":
+        return GROQ_MODEL
     return "unknown"
 
 

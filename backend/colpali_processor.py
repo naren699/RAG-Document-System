@@ -16,16 +16,25 @@ PAGE_IMAGES_DIR = Path("page_images")
 
 
 def get_model() -> tuple:
-    """Load and return (ColPali model, ColPaliProcessor), caching after first call."""
+    """Load and return (ColPali model, ColPaliProcessor), caching after first call.
+
+    On CPU we use bfloat16 to roughly halve RAM usage (~12 GB → ~6 GB).
+    low_cpu_mem_usage=True streams weights in without a full-precision copy
+    during load, so peak memory stays closer to the final footprint.
+    """
     global _model, _processor
     if _model is None:
         from colpali_engine import ColPali, ColPaliProcessor
 
-        logger.info(f"Loading ColPali model: {COLPALI_MODEL} on {DEVICE}")
+        # Pick the smallest safe dtype for the current device
+        dtype = torch.bfloat16 if DEVICE == "cpu" else torch.float16
+        logger.info(f"Loading ColPali model: {COLPALI_MODEL} on {DEVICE} (dtype={dtype})")
+
         _model = ColPali.from_pretrained(
             COLPALI_MODEL,
-            torch_dtype=torch.float32,
+            torch_dtype=dtype,
             device_map=DEVICE,
+            low_cpu_mem_usage=True,
         ).eval()
         _processor = ColPaliProcessor.from_pretrained(COLPALI_MODEL)
         logger.info("ColPali model loaded")

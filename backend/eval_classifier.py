@@ -11,17 +11,6 @@ DEFAULT_GT_PATH = Path(__file__).parent / "tests" / "classifier_ground_truth.csv
 OUTPUT_DIR = Path(__file__).parent.parent / "docs"
 
 
-def load_ground_truth(gt_path: Path) -> list[dict]:
-    rows = []
-    with open(gt_path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            rows.append({
-                "pdf_file": row["pdf_file"].strip(),
-                "page_num": int(row["page_num"]),
-                "expected_type": row["expected_type"].strip(),
-                "notes": row.get("notes", "").strip(),
-            })
-    return rows
 
 
 def run_classifier(gt_rows: list[dict]) -> list[dict]:
