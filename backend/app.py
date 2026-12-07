@@ -1193,5 +1193,80 @@ def baseline_full_doc(body: dict):
     }
 
 
+# ---------------------------------------------------------------------------
+# Hallucination score (claim-based)
+#
+# Formula:  Hallucination Rate = (Unsupported Claims / Total Claims) x 100
+#
+# Pipeline:
+#   1. Pull the source chunks for the requested doc_id (or all docs).
+#      - Prefer the chunks that were actually retrieved for this query (passed
+#        in `retrieved_chunks`), so the judge sees exactly what grounded the
+#        answer. Falls back to the full-doc chunks if none are supplied.
+#   2. LLM-as-judge extracts atomic claims from the RAG answer and marks each
+#      one supported / unsupported against those source chunks.
+#   3. Rate = unsupported / total * 100. Lower = better.
+# ---------------------------------------------------------------------------
+
+@app.post("/api/hallucination-score")
+def hallucination_score(body: dict):
+    """Claim-based hallucination rate for a RAG answer vs. its source document."""
+    from claim_verifier import verify_claims
+    from vector_store import get_collection
+
+    answer = (body.get("answer") or "").strip()
+    doc_id = (body.get("doc_id") or "").strip()
+    retrieved_chunks = body.get("retrieved_chunks") or []
+
+    if not answer:
+        raise HTTPException(status_code=400, detail="`answer` is required")
+
+    # Prefer chunks retrieved for this specific query (they are what grounded
+    # the RAG answer). Fall back to full-doc chunks if the client did not send
+    # any, so the endpoint still works when called standalone.
+    source_chunks: list[str] = []
+    if isinstance(retrieved_chunks, list) and retrieved_chunks:
+        for item in retrieved_chunks:
+            if isinstance(item, str) and item.strip():
+                source_chunks.append(item.strip())
+            elif isinstance(item, dict):
+                txt = (item.get("text") or item.get("chunk") or "").strip()
+                if txt:
+                    source_chunks.append(txt)
+
+    source_mode = "retrieved"
+    if not source_chunks:
+        source_mode = "full-doc"
+        collection = get_collection()
+        where_clause = {"doc_id": doc_id} if doc_id else None
+        try:
+            data = collection.get(where=where_clause, include=["documents", "metadatas"])
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=f"ChromaDB fetch failed: {e}")
+
+        if not data or not data.get("ids"):
+            raise HTTPException(
+                status_code=404,
+                detail="No source document available to verify against"
+                + (f" for doc_id: {doc_id}" if doc_id else ""),
+            )
+
+        rows = []
+        for i in range(len(data["ids"])):
+            meta = data["metadatas"][i] or {}
+            rows.append({
+                "page_num": meta.get("page_num", 0),
+                "text": data["documents"][i],
+            })
+        rows.sort(key=lambda r: r["page_num"])
+        source_chunks = [r["text"] for r in rows if r["text"]]
+
+    result = verify_claims(answer=answer, source_chunks=source_chunks)
+    result["doc_id"] = doc_id or "all"
+    result["source_mode"] = source_mode
+    result["source_chunks_used"] = len(source_chunks)
+    return result
+
+
 if __name__ == "__main__":
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)

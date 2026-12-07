@@ -1,7 +1,8 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import {
   CheckCircle2, AlertTriangle, SearchX, ChevronDown, Copy, Check, FileText,
-  Clock, Shield, Zap, AlertCircle, Loader2, PenLine, Brain, Sparkles, GitCompare, Gauge
+  Clock, Shield, Zap, AlertCircle, Loader2, PenLine, Brain, Sparkles, GitCompare, Gauge, XCircle,
+  Scale, Minus, Plus
 } from 'lucide-react'
 
 const API = 'http://localhost:8000'
@@ -23,12 +24,12 @@ function tokenize(s) { return normalize(s).split(' ').filter(Boolean) }
 
 const STOP_WORDS = new Set(['the', 'a', 'an', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'should', 'could', 'may', 'might', 'must', 'shall', 'can', 'need', 'and', 'or', 'but', 'if', 'then', 'that', 'this', 'these', 'those', 'of', 'in', 'to', 'for', 'with', 'on', 'at', 'by', 'from', 'as', 'it', 'its', 'they', 'them', 'their', 'there', 'which', 'what', 'who', 'how', 'when', 'where', 'why', 'also', 'just', 'so', 'such', 'up', 'out'])
 
-/** Return content tokens (no stop words, length > 2). */
+/** Return content tokens (no stop words, length > 2). Used only for the optional baseline overlap number. */
 function contentTokens(s) {
   return tokenize(s).filter(t => !STOP_WORDS.has(t) && t.length > 2)
 }
 
-/** Jaccard similarity of content tokens. 1 = identical, 0 = fully different. */
+/** Jaccard similarity of content tokens, 0–1. Only used for the baseline comparison panel. */
 function jaccardSimilarity(a, b) {
   const ta = new Set(contentTokens(a))
   const tb = new Set(contentTokens(b))
@@ -37,24 +38,6 @@ function jaccardSimilarity(a, b) {
   ta.forEach(t => { if (tb.has(t)) intersection++ })
   const union = new Set([...ta, ...tb]).size
   return union ? intersection / union : 0
-}
-
-/**
- * Hallucination score for the BASELINE (non-RAG) AI, measured against the
- * grounded RAG answer. We treat the RAG answer as ground truth (it is cited
- * against the retrieved doc chunks), and ask: how many of the baseline's
- * content words are NOT backed by the RAG answer?
- *
- * Returns a number in [0, 1]:
- *   0 = baseline said nothing beyond what RAG said (no new/hallucinated content)
- *   1 = baseline's content is entirely absent from the RAG answer
- */
-function baselineHallucinationScore(ragAnswer, baselineAnswer) {
-  const ragSet = new Set(contentTokens(ragAnswer))
-  const baselineToks = contentTokens(baselineAnswer)
-  if (!baselineToks.length) return 0
-  const unsupported = baselineToks.filter(t => !ragSet.has(t)).length
-  return unsupported / baselineToks.length
 }
 
 /* ──────────────────── sub-components ──────────────────── */
@@ -148,26 +131,35 @@ function GroundingMeter({ score, grounded, total }) {
   )
 }
 
-function BaselineHallucinationChip({ score, baselineMode, loading }) {
+/**
+ * Hallucination chip — now driven by the claim-based score from the backend.
+ * `rate` is a percentage (0–100).
+ */
+function HallucinationChip({ rate, totalClaims, unsupportedClaims, loading, error }) {
   if (loading) {
     return (
       <span className="chip bg-[var(--color-surface-3)] text-[var(--color-text-muted)]">
-        <Loader2 size={11} className="spin" /> Measuring AI hallucination…
+        <Loader2 size={11} className="spin" /> Verifying claims…
       </span>
     )
   }
-  if (score == null) return null
-  const pct = Math.round(score * 100)
+  if (error) {
+    return (
+      <span className="chip bg-[var(--color-danger-subtle)] text-[var(--color-danger)]" title={error}>
+        <AlertCircle size={11} /> Hallucination: n/a
+      </span>
+    )
+  }
+  if (rate == null) return null
+  const pct = Math.round(rate)
   let tone, label
-  if (score <= 0.3) { tone = 'text-[var(--color-success)] bg-[var(--color-success-subtle)]'; label = 'Low' }
-  else if (score <= 0.6) { tone = 'text-[var(--color-warning)] bg-[var(--color-warning-subtle)]'; label = 'Medium' }
+  if (rate <= 20) { tone = 'text-[var(--color-success)] bg-[var(--color-success-subtle)]'; label = 'Low' }
+  else if (rate <= 50) { tone = 'text-[var(--color-warning)] bg-[var(--color-warning-subtle)]'; label = 'Medium' }
   else { tone = 'text-[var(--color-danger)] bg-[var(--color-danger-subtle)]'; label = 'High' }
-  const tooltip = baselineMode === 'full-doc'
-    ? `The non-RAG AI (given the full document, no retrieval/grounding) hallucinated ${pct}% — this fraction of its answer's content words are NOT in our RAG answer.`
-    : `A plain AI (no document, training knowledge only) hallucinated ${pct}% vs our RAG answer.`
+  const tooltip = `Hallucination Rate = ${unsupportedClaims}/${totalClaims} unsupported claims = ${pct}%. Lower is better.`
   return (
     <span className={`chip ${tone}`} title={tooltip}>
-      <Brain size={11} /> AI Hallucination: {label}
+      <Brain size={11} /> Hallucination: {label}
       <span className="font-normal opacity-70">· {pct}%</span>
     </span>
   )
@@ -233,14 +225,277 @@ function SourceCard({ source, index, isCited }) {
   )
 }
 
+/**
+ * Formula strip — shows:
+ *     Hallucination Rate = Unsupported / Total × 100
+ *                        =   U / T   × 100
+ *                        =   pct %
+ */
+function FormulaStrip({ unsupported, total, rate }) {
+  return (
+    <div className="mono text-[12px] text-[var(--color-text-muted)] bg-[var(--color-surface-2)] border border-[var(--color-border)] rounded-[var(--radius-btn)] px-3 py-2 overflow-x-auto">
+      <span className="opacity-70">Hallucination Rate&nbsp;=&nbsp;</span>
+      <span className="text-[var(--color-text)] font-semibold">Unsupported Claims / Total Claims × 100</span>
+      <span className="opacity-50">&nbsp;&nbsp;→&nbsp;&nbsp;</span>
+      <span className="text-[var(--color-text)]">{unsupported}/{total} × 100</span>
+      <span className="opacity-50">&nbsp;=&nbsp;</span>
+      <span className="font-bold text-[var(--color-text)]">{rate?.toFixed?.(2) ?? rate}%</span>
+    </div>
+  )
+}
+
+/**
+ * Difference Score Card — compares our RAG answer against the plain LLM-generated
+ * answer (no document, no retrieval) using token-overlap (Jaccard) math.
+ *
+ * Formula:
+ *     Difference Score = (1 - |RAG ∩ LLM| / |RAG ∪ LLM|) × 100
+ *
+ * Interpretation:
+ *   Low %  → RAG said much the same as the plain LLM (RAG added little value)
+ *   High % → RAG produced an answer substantially different from the plain LLM
+ *            (RAG materially changed what the user would have been told)
+ */
+function DifferenceCard({ ragAnswer, baseline }) {
+  // Loading / not-yet-fetched / error states
+  if (!baseline) {
+    return (
+      <div className="card p-5 border-[var(--color-info)]/20 bg-[var(--color-surface-2)]">
+        <div className="flex items-center gap-2 text-[13px] text-[var(--color-text-muted)]">
+          <Scale size={14} className="text-[var(--color-info)]" />
+          <span>Fetching plain-LLM answer to compute difference score…</span>
+        </div>
+      </div>
+    )
+  }
+  if (baseline.loading) {
+    return (
+      <div className="card p-5 border-[var(--color-info)]/20">
+        <div className="flex items-center gap-2 text-[13px] text-[var(--color-text-muted)]">
+          <Loader2 size={14} className="spin text-[var(--color-info)]" />
+          <span>Asking the plain LLM (no document, no retrieval)…</span>
+        </div>
+      </div>
+    )
+  }
+  if (baseline.error) {
+    return (
+      <div className="card p-4 border-[var(--color-danger)]/30 bg-[var(--color-danger-subtle)]/30 text-[13px] text-[var(--color-danger)] flex items-start gap-2">
+        <AlertCircle size={14} className="shrink-0 mt-0.5" />
+        <div>
+          <div className="font-semibold">Couldn't compute difference score</div>
+          <div className="text-[var(--color-text-muted)]">{baseline.error}</div>
+        </div>
+      </div>
+    )
+  }
+  if (!baseline.answer || !ragAnswer) return null
+
+  // ── Compute Jaccard-based difference score ──────────────────────────────
+  const ragTokens = new Set(contentTokens(ragAnswer))
+  const llmTokens = new Set(contentTokens(baseline.answer))
+  const intersection = new Set([...ragTokens].filter(t => llmTokens.has(t)))
+  const onlyRag = new Set([...ragTokens].filter(t => !llmTokens.has(t)))
+  const onlyLlm = new Set([...llmTokens].filter(t => !ragTokens.has(t)))
+  const unionSize = ragTokens.size + llmTokens.size - intersection.size
+
+  const similarity = unionSize > 0 ? intersection.size / unionSize : 0
+  const difference = 1 - similarity
+  const diffPct = difference * 100
+  const simPct = similarity * 100
+
+  let tone, label, verdict
+  if (difference >= 0.75) {
+    tone = 'text-[var(--color-danger)]'
+    label = 'Very Different'
+    verdict = "RAG produced a substantially different answer from the plain LLM. The document's content materially changed what the user is told — this is where RAG earns its keep."
+  } else if (difference >= 0.5) {
+    tone = 'text-[var(--color-warning)]'
+    label = 'Mostly Different'
+    verdict = "Significant portions of the RAG answer are not present in the plain LLM answer. RAG surfaced specific information from the document that the LLM alone did not provide."
+  } else if (difference >= 0.25) {
+    tone = 'text-[var(--color-info)]'
+    label = 'Partially Different'
+    verdict = "The two answers share a moderate base of common content, but RAG contributed some specifics the plain LLM missed."
+  } else {
+    tone = 'text-[var(--color-success)]'
+    label = 'Mostly Similar'
+    verdict = "The plain LLM already knew most of what the RAG answer contains. RAG mainly confirmed existing knowledge rather than adding new information."
+  }
+
+  // Top distinctive words (first 10 of each, sorted by length so meaningful words float up)
+  const bySig = (a, b) => b.length - a.length || a.localeCompare(b)
+  const topOnlyRag = [...onlyRag].sort(bySig).slice(0, 15)
+  const topOnlyLlm = [...onlyLlm].sort(bySig).slice(0, 15)
+  const topCommon = [...intersection].sort(bySig).slice(0, 15)
+
+  return (
+    <div className="card p-5 anim-in border-[var(--color-info)]/30">
+      <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+        <h3 className="text-[13px] font-bold text-[var(--color-text)] flex items-center gap-2">
+          <Scale size={14} className="text-[var(--color-info)]" />
+          Answer Difference Score — RAG vs Plain LLM
+        </h3>
+        <span className="text-[11px] mono text-[var(--color-text-dim)]">
+          {baseline.model ? `${baseline.model} · ` : ''}no-doc baseline · {baseline.latency_ms}ms
+        </span>
+      </div>
+
+      {/* Big score panel */}
+      <div className="p-4 rounded-[var(--radius-card)] border-2 border-[var(--color-info)]/20 bg-[var(--color-info-subtle)]/30 mb-4">
+        <div className="flex items-start justify-between gap-3 mb-3">
+          <div>
+            <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">
+              Difference Score
+            </div>
+            <div className="text-[12px] text-[var(--color-text-muted)] mt-0.5">
+              How much our RAG answer diverges from what the plain LLM would have said without any document. Higher = RAG added/changed more.
+            </div>
+          </div>
+          <div className="text-right">
+            <div className={`text-[36px] font-bold mono leading-none ${tone}`}>
+              {diffPct.toFixed(2)}%
+            </div>
+            <div className={`text-[10px] uppercase font-semibold mt-1 ${tone}`}>
+              {label}
+            </div>
+          </div>
+        </div>
+
+        <div className="h-2 bg-[var(--color-surface-3)] rounded-full overflow-hidden mb-3">
+          <div
+            className={`h-full transition-all ${
+              difference >= 0.75 ? 'bg-[var(--color-danger)]' :
+              difference >= 0.5 ? 'bg-[var(--color-warning)]' :
+              difference >= 0.25 ? 'bg-[var(--color-info)]' : 'bg-[var(--color-success)]'
+            }`}
+            style={{ width: `${Math.min(100, diffPct)}%` }}
+          />
+        </div>
+
+        {/* Formula strip */}
+        <div className="mono text-[12px] text-[var(--color-text-muted)] bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-btn)] px-3 py-2 overflow-x-auto">
+          <span className="opacity-70">Difference&nbsp;=&nbsp;</span>
+          <span className="text-[var(--color-text)] font-semibold">(1 − |RAG ∩ LLM| / |RAG ∪ LLM|) × 100</span>
+          <span className="opacity-50">&nbsp;&nbsp;→&nbsp;&nbsp;</span>
+          <span className="text-[var(--color-text)]">(1 − {intersection.size}/{unionSize}) × 100</span>
+          <span className="opacity-50">&nbsp;=&nbsp;</span>
+          <span className="font-bold text-[var(--color-text)]">{diffPct.toFixed(2)}%</span>
+        </div>
+
+        {/* Token-set tiles */}
+        <div className="grid grid-cols-4 gap-2 mt-3">
+          <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-surface)] border border-[var(--color-border)] text-center">
+            <div className="text-[10px] uppercase font-semibold text-[var(--color-text-dim)]">RAG Words</div>
+            <div className="text-[18px] font-bold mono text-[var(--color-text)]">{ragTokens.size}</div>
+          </div>
+          <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-surface)] border border-[var(--color-border)] text-center">
+            <div className="text-[10px] uppercase font-semibold text-[var(--color-text-dim)]">LLM Words</div>
+            <div className="text-[18px] font-bold mono text-[var(--color-text)]">{llmTokens.size}</div>
+          </div>
+          <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-success-subtle)]/50 border border-[var(--color-success)]/30 text-center">
+            <div className="text-[10px] uppercase font-semibold text-[var(--color-success)]">Common</div>
+            <div className="text-[18px] font-bold mono text-[var(--color-success)]">{intersection.size}</div>
+          </div>
+          <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-warning-subtle)]/50 border border-[var(--color-warning)]/30 text-center">
+            <div className="text-[10px] uppercase font-semibold text-[var(--color-warning)]">Divergent</div>
+            <div className="text-[18px] font-bold mono text-[var(--color-warning)]">{onlyRag.size + onlyLlm.size}</div>
+          </div>
+        </div>
+
+        {/* Similarity hint */}
+        <div className="mt-3 text-[11px] text-[var(--color-text-dim)] text-center mono">
+          Jaccard similarity: {simPct.toFixed(2)}%  ·  Overlap: {intersection.size}/{unionSize}
+        </div>
+      </div>
+
+      {/* Verdict */}
+      <div className="mb-4 p-3 rounded-[var(--radius-btn)] bg-[var(--color-surface-2)] border border-[var(--color-border)] text-[13px] text-[var(--color-text-muted)] leading-snug">
+        <strong className={tone}>{label}.</strong> {verdict}
+      </div>
+
+      {/* Distinctive tokens: only in RAG vs only in LLM vs common */}
+      <div className="grid gap-3 md:grid-cols-3">
+        <div className="p-3 rounded-[var(--radius-btn)] bg-[var(--color-success-subtle)]/40 border border-[var(--color-success)]/20">
+          <div className="flex items-center gap-1.5 mb-2">
+            <Plus size={12} className="text-[var(--color-success)]" />
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-success)]">
+              Only in RAG ({onlyRag.size})
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {topOnlyRag.length === 0 ? (
+              <span className="text-[12px] text-[var(--color-text-dim)] italic">(none)</span>
+            ) : topOnlyRag.map((w) => (
+              <span key={w} className="chip bg-[var(--color-success-subtle)] text-[var(--color-success)] text-[10px] mono">{w}</span>
+            ))}
+            {onlyRag.size > topOnlyRag.length && (
+              <span className="text-[11px] text-[var(--color-text-dim)]">+{onlyRag.size - topOnlyRag.length} more</span>
+            )}
+          </div>
+        </div>
+
+        <div className="p-3 rounded-[var(--radius-btn)] bg-[var(--color-surface-2)] border border-[var(--color-border)]">
+          <div className="flex items-center gap-1.5 mb-2">
+            <Check size={12} className="text-[var(--color-text-muted)]" />
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">
+              Common ({intersection.size})
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {topCommon.length === 0 ? (
+              <span className="text-[12px] text-[var(--color-text-dim)] italic">(none)</span>
+            ) : topCommon.map((w) => (
+              <span key={w} className="chip bg-[var(--color-surface-3)] text-[var(--color-text-muted)] text-[10px] mono">{w}</span>
+            ))}
+            {intersection.size > topCommon.length && (
+              <span className="text-[11px] text-[var(--color-text-dim)]">+{intersection.size - topCommon.length} more</span>
+            )}
+          </div>
+        </div>
+
+        <div className="p-3 rounded-[var(--radius-btn)] bg-[var(--color-warning-subtle)]/40 border border-[var(--color-warning)]/20">
+          <div className="flex items-center gap-1.5 mb-2">
+            <Minus size={12} className="text-[var(--color-warning)]" />
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-warning)]">
+              Only in LLM ({onlyLlm.size})
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1">
+            {topOnlyLlm.length === 0 ? (
+              <span className="text-[12px] text-[var(--color-text-dim)] italic">(none)</span>
+            ) : topOnlyLlm.map((w) => (
+              <span key={w} className="chip bg-[var(--color-warning-subtle)] text-[var(--color-warning)] text-[10px] mono">{w}</span>
+            ))}
+            {onlyLlm.size > topOnlyLlm.length && (
+              <span className="text-[11px] text-[var(--color-text-dim)]">+{onlyLlm.size - topOnlyLlm.length} more</span>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
 /* ──────────────────── main component ──────────────────── */
-function AnswerCard({ query, result, streaming, error, docId, autoBaseline = true, onMetricsReady }) {
+function AnswerCard({ query, result, streaming, error, docId, autoHallucination = true, autoBaseline = true, onMetricsReady }) {
   const [showSources, setShowSources] = useState(false)
   const [showDetails, setShowDetails] = useState(false)
   const [showComparison, setShowComparison] = useState(false)
+  const [showClaims, setShowClaims] = useState(false)
+
+  // Claim-based hallucination score (primary)
+  const [hallu, setHallu] = useState(null) // { loading, error, hallucination_rate, total_claims, supported_claims, unsupported_claims, claims, ... }
+  const hasAutoHallu = useRef(false)
+
+  // LLM baseline — used for both the Difference Score card AND the comparison panel.
+  // Default to 'no-doc' (plain LLM, no document, no retrieval) — cheap and the cleanest
+  // "what would the LLM say on its own" reference for the difference score.
   const [baseline, setBaseline] = useState(null) // { answer, loading, error, mode, meta }
-  const [baselineMode, setBaselineMode] = useState('full-doc') // 'full-doc' or 'no-doc'
-  const hasAutoFetched = useRef(false)
+  const [baselineMode, setBaselineMode] = useState('no-doc')
+  const hasAutoBaseline = useRef(false)
+
   const hasReportedMetrics = useRef(false)
 
   const sources = result?.sources || []
@@ -256,6 +511,34 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
     setTimeout(() => {
       document.getElementById(`src-${num}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }, 100)
+  }
+
+  const fetchHallucinationScore = async () => {
+    if (!result?.answer || hallu?.loading) return
+    setHallu({ loading: true })
+    try {
+      // Send the retrieved chunks so the judge verifies against exactly what grounded the answer.
+      const retrieved_chunks = (result.sources || [])
+        .map(s => s?.text)
+        .filter(Boolean)
+      const res = await fetch(`${API}/api/hallucination-score`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          answer: result.answer,
+          doc_id: docId || '',
+          retrieved_chunks,
+        }),
+      })
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data.detail || `Hallucination scoring failed (${res.status})`)
+      }
+      const data = await res.json()
+      setHallu({ loading: false, ...data })
+    } catch (err) {
+      setHallu({ loading: false, error: err.message || 'Hallucination scoring failed' })
+    }
   }
 
   const fetchBaseline = async (mode = baselineMode) => {
@@ -281,49 +564,71 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
     }
   }
 
-  /* Auto-fetch the baseline AFTER the RAG answer completes so we always have
-     a hallucination score to show. Only runs once per answer. */
+  /* Auto-fetch the CLAIM-BASED hallucination score after the RAG answer completes. */
+  useEffect(() => {
+    if (!autoHallucination) return
+    if (streaming) return
+    if (!result || result.is_not_found || !result.answer) return
+    if (hasAutoHallu.current) return
+    hasAutoHallu.current = true
+    fetchHallucinationScore()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [streaming, result?.answer, result?.is_not_found])
+
+  /* Auto-fetch the plain-LLM baseline so the Difference Score card can render.
+     Uses 'no-doc' mode (cheap: a few hundred input tokens) rather than 'full-doc'
+     (which would send 15k+ tokens of document on every query). */
   useEffect(() => {
     if (!autoBaseline) return
     if (streaming) return
     if (!result || result.is_not_found || !result.answer) return
-    if (hasAutoFetched.current) return
-    hasAutoFetched.current = true
-    fetchBaseline('full-doc')
+    if (hasAutoBaseline.current) return
+    hasAutoBaseline.current = true
+    fetchBaseline('no-doc')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [streaming, result?.answer, result?.is_not_found])
 
-  /* Compute hallucination score when baseline is in. */
-  const halluScore = useMemo(() => {
-    if (!baseline?.answer || !result?.answer) return null
-    return baselineHallucinationScore(result.answer, baseline.answer)
-  }, [baseline?.answer, result?.answer])
-
-  /* Also compute raw similarity (shown in the comparison panel). */
+  /* Baseline overlap (optional number in the comparison panel). */
   const similarity = useMemo(() => {
     if (!baseline?.answer || !result?.answer) return null
     return jaccardSimilarity(result.answer, baseline.answer)
   }, [baseline?.answer, result?.answer])
 
-  /* Report metrics to parent once per answer (including baseline if available). */
+  /* Report metrics to parent once per answer. */
   useEffect(() => {
     if (!onMetricsReady) return
     if (streaming || !result || result.is_not_found) return
-    if (hasReportedMetrics.current && halluScore == null) return
-    if (hasReportedMetrics.current && halluScore != null && !baseline) return
+    const ready = hallu && !hallu.loading
+    if (hasReportedMetrics.current) return
+    if (!ready) return
     const grounding = result.grounding
     onMetricsReady({
       query,
       grounding_score: grounding?.score ?? null,
-      baseline_hallucination: halluScore,
-      baseline_mode: baseline?.mode ?? null,
+      hallucination_rate: hallu?.hallucination_rate ?? null,       // NEW: claim-based %
+      total_claims: hallu?.total_claims ?? null,
+      supported_claims: hallu?.supported_claims ?? null,
+      unsupported_claims: hallu?.unsupported_claims ?? null,
+      // Keep legacy keys for any older DocMetricsPanel reads:
+      baseline_hallucination: hallu?.hallucination_rate != null ? hallu.hallucination_rate / 100 : null,
+      baseline_mode: 'claim-based',
       latency_ms: result.timings?.total_ms ?? null,
       sources_count: sources.length,
       cited_count: citedIndices.size,
     })
     hasReportedMetrics.current = true
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [streaming, result?.answer, halluScore])
+  }, [streaming, result?.answer, hallu?.hallucination_rate, hallu?.loading])
+
+  /* Open the comparison panel → kick off baseline fetch if we don't have one yet.
+     Baseline is auto-fetched on answer complete, so this is usually a no-op. */
+  const toggleComparison = () => {
+    const next = !showComparison
+    setShowComparison(next)
+    if (next && !baseline) {
+      fetchBaseline(baselineMode || 'no-doc')
+    }
+  }
 
   /* ── Error state ── */
   if (error) {
@@ -388,6 +693,12 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
   const cost = result.estimated_cost_usd
   const latency = result.timings?.total_ms
 
+  const rate = hallu?.hallucination_rate
+  const hTotal = hallu?.total_claims ?? 0
+  const hSupported = hallu?.supported_claims ?? 0
+  const hUnsupported = hallu?.unsupported_claims ?? 0
+  const claimsList = hallu?.claims || []
+
   return (
     <div className="space-y-3">
       {/* Answer card */}
@@ -404,10 +715,12 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
                   <CheckCircle2 size={11} /> Our RAG Answer
                 </span>
                 <GroundingMeter score={grounding?.score} grounded={groundedClaims} total={totalClaims} />
-                <BaselineHallucinationChip
-                  score={halluScore}
-                  baselineMode={baseline?.mode}
-                  loading={baseline?.loading}
+                <HallucinationChip
+                  rate={rate}
+                  totalClaims={hTotal}
+                  unsupportedClaims={hUnsupported}
+                  loading={hallu?.loading}
+                  error={hallu?.error}
                 />
               </>
             )}
@@ -463,10 +776,18 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
             </div>
             <div className="flex items-center gap-1">
               <button
-                onClick={() => setShowComparison(!showComparison)}
-                disabled={!baseline}
+                onClick={() => setShowClaims(!showClaims)}
+                disabled={!hallu || hallu.loading || hallu.error}
                 className="btn-ghost text-[12px] py-1.5 px-2.5 disabled:opacity-40"
-                title="View side-by-side comparison vs non-RAG AI"
+                title="Show per-claim verification breakdown"
+              >
+                <Brain size={13} />
+                {showClaims ? 'Hide claims' : 'Show claims'}
+              </button>
+              <button
+                onClick={toggleComparison}
+                className="btn-ghost text-[12px] py-1.5 px-2.5"
+                title="Compare side-by-side vs non-RAG AI"
               >
                 <GitCompare size={13} />
                 {showComparison ? 'Hide comparison' : 'Show comparison'}
@@ -510,23 +831,157 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
         )}
       </div>
 
-      {/* Baseline comparison panel */}
-      {showComparison && baseline && (
+      {/* Claim-based hallucination panel */}
+      {showClaims && hallu && !hallu.loading && !hallu.error && (
         <div className="card p-5 anim-in border-[var(--color-info)]/30">
           <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
             <h3 className="text-[13px] font-bold text-[var(--color-text)] flex items-center gap-2">
               <Gauge size={14} className="text-[var(--color-info)]" />
-              Hallucination Measurement
+              Hallucination Rate — Claim-Based Verification
+            </h3>
+            <span className="text-[11px] mono text-[var(--color-text-dim)]">
+              {hallu.model} · {hallu.latency_ms}ms · {hallu.source_mode === 'retrieved' ? 'vs retrieved chunks' : 'vs full document'}
+            </span>
+          </div>
+
+          {/* Big score + formula */}
+          <div className="mb-4 p-4 rounded-[var(--radius-card)] border-2 border-[var(--color-info)]/20 bg-[var(--color-info-subtle)]/30">
+            <div className="flex items-start justify-between gap-3 mb-3">
+              <div>
+                <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">Hallucination Rate</div>
+                <div className="text-[12px] text-[var(--color-text-muted)] mt-0.5">
+                  Fraction of atomic claims in the RAG answer that are NOT supported by the source document. Lower = better.
+                </div>
+              </div>
+              <div className="text-right">
+                <div className={`text-[36px] font-bold mono leading-none ${
+                  rate <= 20 ? 'text-[var(--color-success)]' :
+                  rate <= 50 ? 'text-[var(--color-warning)]' : 'text-[var(--color-danger)]'
+                }`}>
+                  {rate?.toFixed?.(2) ?? rate}%
+                </div>
+                <div className="text-[10px] text-[var(--color-text-dim)] uppercase font-semibold mt-1">
+                  {rate <= 20 ? 'Low' : rate <= 50 ? 'Medium' : 'High'}
+                </div>
+              </div>
+            </div>
+
+            <div className="h-2 bg-[var(--color-surface-3)] rounded-full overflow-hidden mb-3">
+              <div
+                className={`h-full transition-all ${
+                  rate <= 20 ? 'bg-[var(--color-success)]' :
+                  rate <= 50 ? 'bg-[var(--color-warning)]' : 'bg-[var(--color-danger)]'
+                }`}
+                style={{ width: `${Math.min(100, rate || 0)}%` }}
+              />
+            </div>
+
+            <FormulaStrip unsupported={hUnsupported} total={hTotal} rate={rate} />
+
+            {/* Supported / Unsupported tiles */}
+            <div className="grid grid-cols-3 gap-2 mt-3">
+              <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-surface)] border border-[var(--color-border)] text-center">
+                <div className="text-[10px] uppercase font-semibold text-[var(--color-text-dim)]">Total Claims</div>
+                <div className="text-[18px] font-bold mono text-[var(--color-text)]">{hTotal}</div>
+              </div>
+              <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-success-subtle)]/50 border border-[var(--color-success)]/30 text-center">
+                <div className="text-[10px] uppercase font-semibold text-[var(--color-success)]">Supported</div>
+                <div className="text-[18px] font-bold mono text-[var(--color-success)]">{hSupported}</div>
+              </div>
+              <div className="p-2 rounded-[var(--radius-btn)] bg-[var(--color-danger-subtle)]/50 border border-[var(--color-danger)]/30 text-center">
+                <div className="text-[10px] uppercase font-semibold text-[var(--color-danger)]">Unsupported</div>
+                <div className="text-[18px] font-bold mono text-[var(--color-danger)]">{hUnsupported}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Per-claim breakdown */}
+          {claimsList.length > 0 ? (
+            <div className="space-y-2">
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-[var(--color-text-dim)]">
+                Per-claim verification ({claimsList.length})
+              </div>
+              {claimsList.map((c, idx) => (
+                <div
+                  key={idx}
+                  className={`p-3 rounded-[var(--radius-btn)] border text-[13px] ${
+                    c.supported
+                      ? 'bg-[var(--color-success-subtle)]/30 border-[var(--color-success)]/30'
+                      : 'bg-[var(--color-danger-subtle)]/30 border-[var(--color-danger)]/30'
+                  }`}
+                >
+                  <div className="flex items-start gap-2">
+                    {c.supported ? (
+                      <CheckCircle2 size={14} className="text-[var(--color-success)] shrink-0 mt-0.5" />
+                    ) : (
+                      <XCircle size={14} className="text-[var(--color-danger)] shrink-0 mt-0.5" />
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[var(--color-text)] leading-snug">{c.claim}</div>
+                      {c.evidence && (
+                        <div className="mt-1 text-[12px] text-[var(--color-text-muted)] italic border-l-2 border-[var(--color-border)] pl-2">
+                          {c.supported ? 'Evidence' : 'Note'}: "{c.evidence}"
+                        </div>
+                      )}
+                    </div>
+                    <span className={`chip text-[10px] shrink-0 ${
+                      c.supported
+                        ? 'bg-[var(--color-success-subtle)] text-[var(--color-success)]'
+                        : 'bg-[var(--color-danger-subtle)] text-[var(--color-danger)]'
+                    }`}>
+                      {c.supported ? 'Supported' : 'Unsupported'}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="text-[13px] text-[var(--color-text-muted)] italic text-center py-3">
+              No atomic factual claims were extracted (answer was a refusal or non-factual).
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Hallucination loading / error inline */}
+      {showClaims && hallu?.loading && (
+        <div className="card p-5 anim-in flex items-center gap-2 text-[13px] text-[var(--color-text-muted)]">
+          <Loader2 size={14} className="spin text-[var(--color-info)]" />
+          Extracting claims and verifying them against the source document…
+        </div>
+      )}
+      {showClaims && hallu?.error && (
+        <div className="card p-4 border-[var(--color-danger)]/30 bg-[var(--color-danger-subtle)]/30 text-[13px] text-[var(--color-danger)] flex items-start gap-2">
+          <AlertCircle size={14} className="shrink-0 mt-0.5" />
+          <div>
+            <div className="font-semibold">Hallucination scoring failed</div>
+            <div className="text-[var(--color-text-muted)]">{hallu.error}</div>
+          </div>
+        </div>
+      )}
+
+      {/* ─────────────── Answer Difference Score (auto) ─────────────── */}
+      {!streaming && autoBaseline && (
+        <DifferenceCard ragAnswer={result?.answer} baseline={baseline} />
+      )}
+
+      {/* Baseline comparison panel (optional) */}
+      {showComparison && (
+        <div className="card p-5 anim-in border-[var(--color-info)]/30">
+          <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+            <h3 className="text-[13px] font-bold text-[var(--color-text)] flex items-center gap-2">
+              <GitCompare size={14} className="text-[var(--color-info)]" />
+              RAG vs Non-RAG AI Comparison
             </h3>
             <div className="flex items-center gap-1 p-0.5 rounded bg-[var(--color-surface-3)] text-[11px]">
               <button
-                onClick={() => { hasAutoFetched.current = false; fetchBaseline('full-doc') }}
+                onClick={() => { hasAutoBaseline.current = false; fetchBaseline('full-doc') }}
                 className={`px-2 py-1 rounded transition-all ${baselineMode === 'full-doc' ? 'bg-[var(--color-surface)] text-[var(--color-text)] font-semibold' : 'text-[var(--color-text-muted)]'}`}
               >
                 AI with full doc
               </button>
               <button
-                onClick={() => { hasAutoFetched.current = false; fetchBaseline('no-doc') }}
+                onClick={() => { hasAutoBaseline.current = false; fetchBaseline('no-doc') }}
                 className={`px-2 py-1 rounded transition-all ${baselineMode === 'no-doc' ? 'bg-[var(--color-surface)] text-[var(--color-text)] font-semibold' : 'text-[var(--color-text-muted)]'}`}
               >
                 AI with no doc
@@ -534,7 +989,11 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
             </div>
           </div>
 
-          {baseline.loading ? (
+          {!baseline ? (
+            <div className="text-[13px] text-[var(--color-text-muted)] italic text-center py-3">
+              Click one of the buttons above to fetch a baseline for side-by-side comparison.
+            </div>
+          ) : baseline.loading ? (
             <div className="flex items-center gap-2 text-[13px] text-[var(--color-text-muted)] py-4">
               <Loader2 size={14} className="spin text-[var(--color-info)]" />
               Asking non-RAG AI the same question{baselineMode === 'full-doc' ? ' with the full document…' : ' without any document…'}
@@ -545,55 +1004,6 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
             </div>
           ) : (
             <>
-              {/* Main score panel */}
-              {halluScore != null && (
-                <div className="mb-4 p-4 rounded-[var(--radius-card)] border-2 border-[var(--color-info)]/20 bg-[var(--color-info-subtle)]/30">
-                  <div className="flex items-start justify-between gap-3 mb-3">
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-muted)]">Non-RAG AI Hallucination Score</div>
-                      <div className="text-[12px] text-[var(--color-text-muted)] mt-0.5">
-                        How much the {baselineMode === 'full-doc' ? 'full-doc AI (no RAG)' : 'plain AI (no doc)'} added content that our RAG answer didn't support
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className={`text-[32px] font-bold mono leading-none ${
-                        halluScore <= 0.3 ? 'text-[var(--color-success)]' :
-                        halluScore <= 0.6 ? 'text-[var(--color-warning)]' : 'text-[var(--color-danger)]'
-                      }`}>
-                        {(halluScore * 100).toFixed(0)}%
-                      </div>
-                      <div className="text-[10px] text-[var(--color-text-dim)] uppercase font-semibold mt-1">
-                        {halluScore <= 0.3 ? 'Low' : halluScore <= 0.6 ? 'Medium' : 'High'}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="h-2 bg-[var(--color-surface-3)] rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-all ${
-                        halluScore <= 0.3 ? 'bg-[var(--color-success)]' :
-                        halluScore <= 0.6 ? 'bg-[var(--color-warning)]' : 'bg-[var(--color-danger)]'
-                      }`}
-                      style={{ width: `${halluScore * 100}%` }}
-                    />
-                  </div>
-                  <div className="mt-3 text-[12px] text-[var(--color-text-muted)] leading-snug">
-                    {halluScore <= 0.3 && <>
-                      <strong className="text-[var(--color-success)]">Low hallucination.</strong> The non-RAG AI answered close to our grounded RAG — not much extra or made-up content.
-                    </>}
-                    {halluScore > 0.3 && halluScore <= 0.6 && <>
-                      <strong className="text-[var(--color-warning)]">Medium hallucination.</strong> The non-RAG AI introduced new content not in our RAG answer. Some of this is likely hallucinated.
-                    </>}
-                    {halluScore > 0.6 && <>
-                      <strong className="text-[var(--color-danger)]">High hallucination.</strong> The non-RAG AI produced largely different content from our grounded RAG. Most of this extra content is likely hallucinated or irrelevant.
-                    </>}
-                    {similarity != null && (
-                      <> Answer overlap with RAG: <span className="mono font-semibold">{(similarity * 100).toFixed(0)}%</span>.</>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Side-by-side answers */}
               <div className="grid gap-3 md:grid-cols-2">
                 <div className="p-3 rounded-[var(--radius-btn)] bg-[var(--color-success-subtle)]/40 border border-[var(--color-success)]/20">
                   <div className="flex items-center gap-1.5 mb-2">
@@ -620,13 +1030,14 @@ function AnswerCard({ query, result, streaming, error, docId, autoBaseline = tru
                 </div>
               </div>
 
-              {baseline.latency_ms && (
-                <div className="mt-3 text-[11px] text-[var(--color-text-dim)] mono text-center">
-                  Baseline took {baseline.latency_ms}ms
-                  {baseline.input_tokens ? ` · ${baseline.input_tokens.toLocaleString()} in tokens` : ''}
-                  {baseline.doc_chars_used ? ` · ${baseline.doc_chars_used.toLocaleString()} doc chars` : ''}
-                </div>
-              )}
+              <div className="mt-3 text-[11px] text-[var(--color-text-dim)] mono text-center">
+                Baseline: {baseline.latency_ms}ms
+                {baseline.input_tokens ? ` · ${baseline.input_tokens.toLocaleString()} in tokens` : ''}
+                {baseline.doc_chars_used ? ` · ${baseline.doc_chars_used.toLocaleString()} doc chars` : ''}
+                {similarity != null && (
+                  <> · Answer overlap: <span className="font-semibold">{(similarity * 100).toFixed(0)}%</span></>
+                )}
+              </div>
             </>
           )}
         </div>

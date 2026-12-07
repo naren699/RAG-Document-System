@@ -643,12 +643,10 @@ function AskPanel({ documents, selectedDocId, onToast, onMetricsReady }) {
             </div>
           ) : messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
-              <div className="w-12 h-12 rounded-2xl brand-gradient flex items-center justify-center mb-3 shadow-md">
-                <Sparkles size={22} className="text-white" />
-              </div>
+              <img src="/logo.png" alt="FARE" className="w-12 h-12 rounded-2xl mb-3 shadow-md object-cover" />
               <h3 className="text-[16px] font-bold text-[var(--color-text)] mb-1">Ask anything about your documents</h3>
               <p className="text-[12px] text-[var(--color-text-muted)] mb-5 max-w-md">
-                You'll get a grounded answer with citations, plus a score for how much a non-RAG AI (given the full doc) would have hallucinated.
+                You'll get a grounded answer with citations, a claim-based hallucination rate, and a difference score vs a plain LLM.
               </p>
               <div className="grid gap-2 w-full max-w-lg">
                 {SUGGESTIONS.map(s => (
@@ -740,9 +738,7 @@ function TopBar({ providerInfo, theme, onCycleTheme }) {
   return (
     <header className="px-6 py-3 border-b border-[var(--color-border)] bg-[var(--color-surface)] theme-tx flex items-center justify-between shrink-0">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center shadow-md">
-          <Sparkles size={18} className="text-white" />
-        </div>
+        <img src="/logo.png" alt="FARE logo" className="w-9 h-9 rounded-xl shadow-md object-cover" />
         <div>
           <div className="text-[16px] font-bold brand-text leading-tight">FARE</div>
           <div className="text-[10px] text-[var(--color-text-dim)] -mt-0.5 uppercase tracking-wide font-semibold">RAG Document Q&A</div>
